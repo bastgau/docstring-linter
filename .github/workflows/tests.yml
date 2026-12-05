@@ -84,10 +84,10 @@ jobs:
       - name: Run the tests
         run: uv run pytest -q
 
-  # keeps a single "Tests" check for branch protection, whatever the jobs above
+  # keeps a single "Check results" check for branch protection, whatever the jobs above
   result:
     runs-on: ubuntu-latest
-    name: Tests
+    name: Check results
     needs: [main, other-versions]
     if: always()
     steps:
