@@ -15,7 +15,7 @@ Priorities range from 1 (low) to 10 (high).
 - [x] `return_description` -- require a description in `Returns:`, not only a type -- **4**
   Covered by `returns_descriptions`, which governs `Returns:` and `Yields:`. The description of `Args:`, `Attributes:` and `Raises:` entries stays mandatory. `Returns: None` is exempt.
 - [ ] `description_too_long` -- limit the length of description lines (configurable, like `summary_too_long`) -- **5**
-- [ ] `no_trailing_whitespace` -- forbid trailing spaces in the docstring -- **4**
+- [x] `no_trailing_whitespace` -- forbid trailing spaces in the docstring -- **4**
 
 ## CLI / config
 

@@ -91,6 +91,7 @@ RULES_CATEGORIES: dict[str, list[str]] = {
         "no_blank_line_in_section",
         "blank_lines",
         "indentation",
+        "no_trailing_whitespace",
     ],
     "Args / Returns / Raises": [
         "args_match",
@@ -127,6 +128,7 @@ RULES_REGISTRY = {
     "imperative_mood": "Summary should start with imperative verb (e.g. 'Process' not 'Processes')",
     "no_blank_line_in_section": "No blank lines allowed between entries in Args, Attributes, or Raises sections",
     "entry_spacing": "Entries must be written 'name (type): description'",
+    "no_trailing_whitespace": "Docstring lines must not end with spaces or tabs",
     "blank_lines": "Blank line counts must match blank_lines_before_section and blank_lines_before_closing_quotes",
 }
 

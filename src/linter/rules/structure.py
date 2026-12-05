@@ -59,6 +59,34 @@ def check_indentation(entity: CodeEntity) -> list[LintError]:
     return errors
 
 
+def check_no_trailing_whitespace(entity: CodeEntity) -> list[LintError]:
+    """Check that no docstring line ends with spaces or tabs.
+
+    The indentation before closing quotes placed on their own line is not trailing whitespace.
+
+    Args:
+        entity (CodeEntity): Entity to check.
+
+    Returns:
+        list[LintError]: One error naming the first offending line and the number of lines concerned.
+
+    """
+    if not entity.docstring:
+        return []
+
+    text_lines = entity.docstring.split("\n")
+    # the last line holds the indentation of the closing quotes when they sit on their own line
+    if len(text_lines) > 1 and not text_lines[-1].strip():
+        text_lines.pop()
+
+    lines = [number for number, line in enumerate(text_lines, start=1) if line != line.rstrip()]
+    if not lines:
+        return []
+
+    plural = "s" if len(lines) > 1 else ""
+    return [make_error(entity, "no_trailing_whitespace", f"Trailing whitespace on {len(lines)} line{plural} of the docstring, first on line {lines[0]}.")]
+
+
 def check_section_capitalization(entity: CodeEntity) -> list[LintError]:
     """Check that section names are properly capitalized.
 

@@ -1,7 +1,7 @@
 """Tests for rules/structure.py -- indentation, section layout, closing quotes, blank lines."""
 
 import pytest
-from linter.config import Policy
+from linter.config import LinterConfig, Policy
 from linter.models import CodeEntity, NodeType, ParsedDocstring
 
 from linter.rules import validate_entity
@@ -56,6 +56,53 @@ def test_indentation_one_liner_skipped() -> None:
     entity = _func(docstring="Do something.", raw_docstring="Do something.")
     errors = validate_entity(entity, ParsedDocstring(summary="Do something."), _rule_only("indentation"))
     assert not errors
+
+
+# ---------------------------------------------------------------------------
+# Rule => no_trailing_whitespace
+# ---------------------------------------------------------------------------
+
+
+def _trailing_errors(raw: str, config: LinterConfig | None = None) -> list[str]:
+    """Return the messages of the no_trailing_whitespace errors for a raw docstring."""
+    entity = _func(docstring=raw, raw_docstring=raw)
+    errors = validate_entity(entity, ParsedDocstring(summary="Summary."), config or _rule_only("no_trailing_whitespace"))
+    return [e.message for e in errors if e.rule == "no_trailing_whitespace"]
+
+
+def test_no_trailing_whitespace_clean() -> None:
+    """Docstring without trailing space or tab: no error."""
+    assert not _trailing_errors("Summary.\n\nArgs:\n    x (int): Value.\n")
+
+
+def test_no_trailing_whitespace_summary_line() -> None:
+    """Space after the summary: one error naming line 1."""
+    assert _trailing_errors("Summary. \n\nArgs:\n    x (int): Value.\n") == ["Trailing whitespace on 1 line of the docstring, first on line 1."]
+
+
+def test_no_trailing_whitespace_several_lines() -> None:
+    """Two lines ending with whitespace: one error with the count and the first line."""
+    assert _trailing_errors("Summary.\n\nArgs:\n    x (int): Value.  \n    y (int): Other.\t\n") == ["Trailing whitespace on 2 lines of the docstring, first on line 4."]
+
+
+def test_no_trailing_whitespace_blank_line_with_spaces() -> None:
+    """Blank line holding only spaces: reported."""
+    assert _trailing_errors("Summary.\n    \nArgs:\n    x (int): Value.\n") == ["Trailing whitespace on 1 line of the docstring, first on line 2."]
+
+
+def test_no_trailing_whitespace_closing_quotes_indentation() -> None:
+    """Indentation before closing quotes on their own line: not reported."""
+    assert not _trailing_errors("Summary.\n\n    ")
+
+
+def test_no_trailing_whitespace_disabled() -> None:
+    """Rule not enabled: trailing whitespace not reported."""
+    assert not _trailing_errors("Summary. \n", _neutral())
+
+
+def test_no_trailing_whitespace_empty_docstring() -> None:
+    """Empty docstring: rule skips it, no error."""
+    assert not _trailing_errors("")
 
 
 # ---------------------------------------------------------------------------

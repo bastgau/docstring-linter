@@ -44,6 +44,7 @@ from linter.rules.structure import (
     check_indentation,
     check_named_section,
     check_no_blank_line_in_section,
+    check_no_trailing_whitespace,
     check_section_alias,
     check_section_capitalization,
     check_section_order,
@@ -365,5 +366,8 @@ def _check_layout(entity: CodeEntity, parsed_doc: ParsedDocstring | None, config
     errors.extend(check_no_blank_line_in_section(entity))
 
     errors.extend(check_entry_spacing(entity))
+
+    if config.is_rule_enabled("no_trailing_whitespace"):
+        errors.extend(check_no_trailing_whitespace(entity))
 
     return errors

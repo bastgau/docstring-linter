@@ -382,6 +382,18 @@ This file lists the test functions of the `docstring-linter` project, a parametr
 | `rules/test_rules_structure.py` | `test_indentation_description_block_ignored` | Indented code block in the description, outside any section: no indentation error. |
 | `rules/test_rules_structure.py` | `test_indentation_one_liner_skipped` | One-liner docstring: indentation rule skips it, no error. |
 
+### no_trailing_whitespace
+
+| Fichier | Fonction | Description |
+|---|---|---|
+| `rules/test_rules_structure.py` | `test_no_trailing_whitespace_clean` | Docstring without trailing space or tab: no error. |
+| `rules/test_rules_structure.py` | `test_no_trailing_whitespace_summary_line` | Space after the summary: one error naming line 1. |
+| `rules/test_rules_structure.py` | `test_no_trailing_whitespace_several_lines` | Two lines ending with whitespace: one error with the count and the first line. |
+| `rules/test_rules_structure.py` | `test_no_trailing_whitespace_blank_line_with_spaces` | Blank line holding only spaces: reported. |
+| `rules/test_rules_structure.py` | `test_no_trailing_whitespace_closing_quotes_indentation` | Indentation before closing quotes on their own line: not reported. |
+| `rules/test_rules_structure.py` | `test_no_trailing_whitespace_disabled` | Rule not enabled: trailing whitespace not reported. |
+| `rules/test_rules_structure.py` | `test_no_trailing_whitespace_empty_docstring` | Empty docstring: rule skips it, no error. |
+
 ### section_capitalization
 
 | Fichier | Fonction | Description |

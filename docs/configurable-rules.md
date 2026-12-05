@@ -199,6 +199,32 @@ def process(x: int) -> None:
 
 ---
 
+#### no_trailing_whitespace
+
+No line of the docstring may end with spaces or tabs. One error is reported per docstring, naming the first offending line (counted from the summary, which is line 1) and the number of lines concerned. A line holding only spaces counts too.
+
+```python
+# Bad: the summary line and the entry line end with a space (shown here as ·)
+def process(x: int) -> None:
+    """Process data.·
+
+    Args:
+        x (int): Input.·
+
+    """
+
+# Good
+def process(x: int) -> None:
+    """Process data.
+
+    Args:
+        x (int): Input.
+
+    """
+```
+
+---
+
 #### section_capitalization
 
 Section names must be correctly capitalized.
