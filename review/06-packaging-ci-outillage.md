@@ -6,7 +6,7 @@
 |---|---|---|---|
 | OPS-01 | Critique | Paquet importable nommé `linter` | Reporté |
 | OPS-02 | Haute | Pas de `[build-system]`, backend setuptools legacy, licence dépréciée | Partiel |
-| OPS-03 | Haute | `requires-python = ">=3.14,<3.15"` | Reporté |
+| OPS-03 | Haute | `requires-python = ">=3.14,<3.15"` | Partiel |
 | OPS-04 | Basse | Version statique `0.1.0`, pas de `--version` | Corrigé |
 | OPS-05 | Haute | Absent de PyPI malgré le job de publication | Reporté |
 | OPS-06 | Haute | Flux de release beta cassé, changelog beta incorrect | Écarté |
@@ -62,7 +62,7 @@ Les bornes de `uv_build` sont à ajuster à la version réellement utilisée [No
 
 ### OPS-03 - Versions Python [Vérifié] - Haute
 
-**Statut : Reporté.** Lot 0, avec la matrice de versions (OPS-11).
+**Statut : Partiel.** `7a98192` : `requires-python = ">=3.13,<3.15"`, `from __future__ import annotations` dans les modules annotés de `src/` et `tests/`, ruff et pyright ciblent 3.13 [Vérifié : 615 tests et l'auto-lint passent sous 3.13.18 et 3.14.6]. Restent : 3.12 et avant (`PurePath.full_match` et `os.process_cpu_count` datent de 3.13), la borne haute, la matrice CI (OPS-11). Le blocage concerne surtout l'installation dans l'environnement d'un projet (`uv add --dev`, `pip install`) : lancé en outil isolé (`uvx`, `uv tool`), uv choisit un interpréteur compatible [Vérifié : `uvx` sans `--python` sur une machine en 3.13 utilise 3.14 ; `uv add --dev` dans un projet `>=3.12` échoue].
 
 `requires-python = ">=3.14,<3.15"`.
 

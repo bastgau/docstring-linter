@@ -59,8 +59,8 @@ Gravité : **Critique** (résultat faux ou CI verte à tort), **Haute** (bloque 
 | 03 - Performance (PERF) | 3 | 0 | 0 | 3 | 0 | 6 |
 | 04 - Usage (UX) | 5 | 4 | 3 | 1 | 0 | 13 |
 | 05 - Documentation (DOC) | 8 | 0 | 1 | 1 | 0 | 10 |
-| 06 - Packaging et CI (OPS) | 5 | 1 | 4 | 3 | 0 | 13 |
-| **Total** | **52** | **7** | **8** | **8** | **0** | **75** |
+| 06 - Packaging et CI (OPS) | 5 | 2 | 3 | 3 | 0 | 13 |
+| **Total** | **52** | **8** | **7** | **8** | **0** | **75** |
 
 Mesures sur la révision `be97b6f` [Vérifié] :
 
