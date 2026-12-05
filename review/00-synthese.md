@@ -42,7 +42,7 @@ Gravité : **Critique** (résultat faux ou CI verte à tort), **Haute** (bloque 
 
 ## Suivi des corrections
 
-État à la révision `be97b6f` de la branche `claude/project-comprehensive-review-qvro8c`. Le verdict, le tableau de bord et les priorités ci-dessous décrivent la révision `0957240` analysée ; chaque point des rapports 01 à 06 porte maintenant une ligne **Statut**.
+État à la révision `b1801d6` de la branche `develop`. Le verdict, le tableau de bord et les priorités ci-dessous décrivent la révision `0957240` analysée ; chaque point des rapports 01 à 06 porte maintenant une ligne **Statut**.
 
 | Statut | Signification |
 |---|---|
@@ -57,18 +57,18 @@ Gravité : **Critique** (résultat faux ou CI verte à tort), **Haute** (bloque 
 | 01 - Bugs (BUG) | 23 | 0 | 0 | 0 | 0 | 23 |
 | 02 - Architecture (ARCH) | 8 | 2 | 0 | 0 | 0 | 10 |
 | 03 - Performance (PERF) | 3 | 0 | 0 | 3 | 0 | 6 |
-| 04 - Usage (UX) | 5 | 4 | 3 | 1 | 0 | 13 |
+| 04 - Usage (UX) | 6 | 3 | 3 | 1 | 0 | 13 |
 | 05 - Documentation (DOC) | 8 | 0 | 1 | 1 | 0 | 10 |
 | 06 - Packaging et CI (OPS) | 8 | 1 | 1 | 3 | 0 | 13 |
-| **Total** | **55** | **7** | **5** | **8** | **0** | **75** |
+| **Total** | **56** | **6** | **5** | **8** | **0** | **75** |
 
-Mesures sur la révision `be97b6f` [Vérifié] :
+Mesures [Vérifié] :
 
-- Tests : 589 (372 à la revue), couverture branches 96,25 % (94,39 %), seuil CI 90 % (85 % à la revue).
-- `rich` 15.0.0 : 1 990 erreurs avec les défauts (`strict`), 758 avec `convention = "google"`, contre 2 410 à la revue. Les 2 erreurs de plus depuis `19cac1e` sont deux `raise` nus réels, dans `console.py` et `live.py`. Les 100 fichiers restent signalés, notamment parce que 95 modules n'ont pas de docstring.
-- Les fichiers de reproduction de l'annexe du rapport 01 ne produisent plus que les erreurs attendues : avec `convention = "google"` et une ligne vide avant `"""`, il reste `hidden_in_if` (sans docstring) et `Child.run` (surcharge sans `@override`).
+- Tests à `b1801d6` : 615 (372 à la revue), couverture branches 96,44 % (94,39 %), seuil CI 90 % (85 % à la revue).
+- `rich` 15.0.0, à `be97b6f` : 1 990 erreurs avec les défauts (`strict`), 758 avec `convention = "google"`, contre 2 410 à la revue. Les 2 erreurs de plus depuis `19cac1e` sont deux `raise` nus réels, dans `console.py` et `live.py`. Les 100 fichiers restent signalés, notamment parce que 95 modules n'ont pas de docstring.
+- Les fichiers de reproduction de l'annexe du rapport 01, à `be97b6f`, ne produisent plus que les erreurs attendues : avec `convention = "google"` et une ligne vide avant `"""`, il reste `hidden_in_if` (sans docstring) et `Child.run` (surcharge sans `@override`).
 
-Principaux points ouverts : baseline (UX-03), publication PyPI (OPS-05).
+Principaux points ouverts : baseline (UX-03), publication PyPI (OPS-05), CHANGELOG et CONTRIBUTING (DOC-05).
 
 ## Verdict global
 
@@ -84,17 +84,17 @@ En revanche, l'outil n'est pas encore prêt pour un usage hors du dépôt lui-m�
 
 ## Tableau de bord
 
-Note à la revue : révision `0957240`. Note actuelle : révision `86b2b85`, appréciation fondée sur les statuts des rapports 01 à 06 et les mesures du suivi.
+Note à la revue : révision `0957240`. Note actuelle : révision `b1801d6`, appréciation fondée sur les statuts des rapports 01 à 06 et les mesures du suivi.
 
 | Axe | Note à la revue /5 | Note actuelle /5 | Commentaire actuel |
 |---|---|---|---|
 | Qualité du code | 4 | 4,5 | Dispatcher découpé sans `noqa`, registres et documentation vérifiés par des tests, code mort et abstraction multi-style supprimés. |
 | Justesse des règles | 2 | 4 | 23 bugs corrigés ; sur `rich`, 758 erreurs en `google` contre 2 410, surtout de vrais défauts. Restent : fonctions imbriquées non analysées, surcharges sans `@override`, attributs privés exigés. |
-| Tests | 3,5 | 4,5 | 597 tests dont 41 de bout en bout et des tests de cohérence, couverture 96,31 %, seuil CI à 90 %, pytest et linters réellement exécutés sur les PR. Pas de test de corpus (décision). |
+| Tests | 3,5 | 4,5 | 615 tests dont 42 de bout en bout et des tests de cohérence, couverture 96,44 %, seuil CI à 90 %, pytest et linters réellement exécutés sur les PR. Pas de test de corpus (décision). |
 | Performance | 4 | 4,5 | Workers automatiques et dossiers exclus non parcourus : stdlib de 5,1 s à 1,8 s, `rich` de 0,46 s à 0,30 s. |
 | Usage / DX | 2 | 4 | Convention `google`, suppression par entité (`# docstring-linter: ignore[...]`), codes de sortie 0 à 3, `--statistics`, `--force-exclude`, chemins relatifs à la config, couleurs maîtrisées. Manquent baseline, `--fix` et la ligne précise des erreurs. |
 | Documentation | 3 | 4 | README réécrit (installation, sortie réelle, codes de sortie, limites connues, comparatif), pages de configuration à jour et vérifiées par des tests. Manquent CHANGELOG et CONTRIBUTING. |
-| Packaging / CI | 2,5 | 3 | CI durcie (actions épinglées, permissions minimales, empreinte de dotenv-linter, lint réel des PR). Paquet renommé en `docstring_linter`, backend `uv_build`, Python 3.13 et plus. Reste l'absence de PyPI. |
+| Packaging / CI | 2,5 | 3,5 | CI durcie (actions épinglées, permissions minimales, empreinte de dotenv-linter, lint réel des PR). Paquet renommé en `docstring_linter`, backend `uv_build`, Python 3.13 et plus. Reste l'absence de PyPI. |
 | Positionnement | 2,5 | 3 | La convention `google` rapproche l'outil des usages courants et le README le situe face à ruff, pydoclint et docsig. Freins restants : absent de PyPI, pas de baseline. |
 
 ## Priorités recommandées
@@ -119,7 +119,7 @@ Effort : S = moins d'une journée, M = 1 à 3 jours, L = plus.
 
 ## Points à discuter en priorité
 
-1. **Philosophie des règles always-on** : faut-il garder 11 règles non désactivables sans suppression inline ? (voir ARCH-06, UX-01)
-2. **Cible** : style maison strict (état actuel) ou Google "officiel" par défaut ? Cela conditionne les valeurs par défaut (UX-02) et le positionnement (07).
-3. **Versions Python** : 3.14 seul est-il un choix assumé ? (OPS-03)
-4. **Contribuer à pydoclint plutôt que concurrencer ?** Option à évaluer honnêtement (07, section Stratégie).
+1. **Philosophie des règles always-on** : faut-il garder 11 règles non désactivables sans suppression inline ? (voir ARCH-06, UX-01) Tranché : règles conservées, `# docstring-linter: ignore[...]` les fait taire par entité (ARCH-06).
+2. **Cible** : style maison strict (état actuel) ou Google "officiel" par défaut ? Cela conditionne les valeurs par défaut (UX-02) et le positionnement (07). Tranché : `strict` reste le défaut, la convention `google` est proposée (UX-02).
+3. **Versions Python** : 3.14 seul est-il un choix assumé ? (OPS-03) Tranché : Python 3.13 et plus (OPS-03).
+4. **Contribuer à pydoclint plutôt que concurrencer ?** Option à évaluer honnêtement (07, section Stratégie). Toujours ouvert.
