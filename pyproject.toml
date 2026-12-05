@@ -3,7 +3,7 @@ name = "docstring-linter"
 version = "0.0.0"
 description = "Python linter that checks docstring conformance to Google style."
 readme = "README.md"
-requires-python = ">=3.13,<3.15"
+requires-python = ">=3.13"
 authors = [
     {name = "Bastien Gautier", email = "contact@bastiengautier.com"}
 ]
@@ -15,6 +15,7 @@ classifiers = [
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Software Development :: Libraries :: Python Modules",
     "Topic :: Software Development :: Quality Assurance",
 ]

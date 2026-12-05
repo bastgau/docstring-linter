@@ -11,7 +11,7 @@ Python linter that checks Google-style docstrings against the code they document
 
 ## Requirements and installation
 
-Python 3.13 or 3.14 is required. The package is not published on PyPI yet: install it from GitHub.
+Python 3.13 or later is required. The package is not published on PyPI yet: install it from GitHub.
 
 ```bash
 pip install "git+https://github.com/bastgau/docstring-linter.git"
@@ -213,7 +213,7 @@ repos:
     hooks:
       - id: docstring-linter
         files: ^src/
-        language_version: python3.14  # when the default interpreter is neither 3.13 nor 3.14
+        language_version: python3.14  # when the default interpreter is older than 3.13
 ```
 
 The hook runs with `--force-exclude`, so the `exclude` patterns of the configuration still apply to the files pre-commit passes.
