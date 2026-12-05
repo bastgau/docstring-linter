@@ -5,7 +5,7 @@
 | ID | Gravité | Sujet | Statut |
 |---|---|---|---|
 | OPS-01 | Critique | Paquet importable nommé `linter` | Reporté |
-| OPS-02 | Haute | Pas de `[build-system]`, backend setuptools legacy, licence dépréciée | Reporté |
+| OPS-02 | Haute | Pas de `[build-system]`, backend setuptools legacy, licence dépréciée | Partiel |
 | OPS-03 | Haute | `requires-python = ">=3.14,<3.15"` | Reporté |
 | OPS-04 | Basse | Version statique `0.1.0`, pas de `--version` | Corrigé |
 | OPS-05 | Haute | Absent de PyPI malgré le job de publication | Reporté |
@@ -38,7 +38,7 @@ Correctif : `src/docstring_linter/`, `[project.scripts] docstring-linter = "docs
 
 ### OPS-02 - Build backend [Vérifié] - Haute
 
-**Statut : Reporté.** Lot 0.
+**Statut : Partiel.** Licence corrigée (`3fabd8d`) : `license = "MIT"`, `license-files = ["LICENSE"]` et classifier de licence retiré, setuptools avertissant aussi que les classifiers de licence sont dépréciés [Vérifié : `uv build` sans avertissement de dépréciation, le wheel déclare `License-Expression: MIT` et embarque `LICENSE`]. Le `[build-system]` reste au lot 0, avec le renommage du paquet (OPS-01).
 
 `pyproject.toml` n'a pas de `[build-system]`. `uv build` retombe sur setuptools et émet :
 
