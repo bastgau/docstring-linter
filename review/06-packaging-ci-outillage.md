@@ -5,7 +5,7 @@
 | ID | Gravité | Sujet | Statut |
 |---|---|---|---|
 | OPS-01 | Critique | Paquet importable nommé `linter` | Corrigé |
-| OPS-02 | Haute | Pas de `[build-system]`, backend setuptools legacy, licence dépréciée | Partiel |
+| OPS-02 | Haute | Pas de `[build-system]`, backend setuptools legacy, licence dépréciée | Corrigé |
 | OPS-03 | Haute | `requires-python = ">=3.14,<3.15"` | Corrigé |
 | OPS-04 | Basse | Version statique `0.1.0`, pas de `--version` | Corrigé |
 | OPS-05 | Haute | Absent de PyPI malgré le job de publication | Reporté |
@@ -38,7 +38,7 @@ Correctif : `src/docstring_linter/`, `[project.scripts] docstring-linter = "docs
 
 ### OPS-02 - Build backend [Vérifié] - Haute
 
-**Statut : Partiel.** Licence corrigée (`3fabd8d`) : `license = "MIT"`, `license-files = ["LICENSE"]` et classifier de licence retiré, setuptools avertissant aussi que les classifiers de licence sont dépréciés [Vérifié : `uv build` sans avertissement de dépréciation, le wheel déclare `License-Expression: MIT` et embarque `LICENSE`]. Le `[build-system]` reste au lot 0, avec le renommage du paquet (OPS-01).
+**Statut : Corrigé.** Licence corrigée (`3fabd8d`) : `license = "MIT"`, `license-files = ["LICENSE"]` et classifier de licence retiré, setuptools avertissant aussi que les classifiers de licence sont dépréciés [Vérifié : `uv build` sans avertissement de dépréciation, le wheel déclare `License-Expression: MIT` et embarque `LICENSE`]. `e3b37e0` : `[build-system]` déclaré avec `requires = ["uv_build>=0.11.24,<0.12"]` et `build-backend = "uv_build"`. `uv_build` plutôt que `hatchling`, car le projet est déjà piloté par uv et que la disposition `src/docstring_linter/` est celle que `uv_build` attend par défaut : aucune configuration supplémentaire. Borne basse alignée sur `[tool.uv] required-version`, borne haute sur la mineure suivante, comme le fait `uv init` [Vérifié : `uv init --lib` avec uv 0.11.32 écrit `uv_build>=0.11.32,<0.12.0`]. [Vérifié : `uv build` passe par le backend uv ; le wheel contient les mêmes fichiers `docstring_linter/` qu'avec setuptools, sans `top_level.txt`, et `entry_points.txt` déclare `docstring-linter = docstring_linter.cli:main` ; le sdist ne contient plus `setup.cfg` ni `.egg-info` ; `pip install` du dépôt, comme dans `action.yml`, et `docstring-linter --version` fonctionnent ; 615 tests, groupes prek `github-src` et `github-tests`].
 
 `pyproject.toml` n'a pas de `[build-system]`. `uv build` retombe sur setuptools et émet :
 

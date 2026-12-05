@@ -59,8 +59,8 @@ Gravité : **Critique** (résultat faux ou CI verte à tort), **Haute** (bloque 
 | 03 - Performance (PERF) | 3 | 0 | 0 | 3 | 0 | 6 |
 | 04 - Usage (UX) | 5 | 4 | 3 | 1 | 0 | 13 |
 | 05 - Documentation (DOC) | 8 | 0 | 1 | 1 | 0 | 10 |
-| 06 - Packaging et CI (OPS) | 7 | 2 | 1 | 3 | 0 | 13 |
-| **Total** | **54** | **8** | **5** | **8** | **0** | **75** |
+| 06 - Packaging et CI (OPS) | 8 | 1 | 1 | 3 | 0 | 13 |
+| **Total** | **55** | **7** | **5** | **8** | **0** | **75** |
 
 Mesures sur la révision `be97b6f` [Vérifié] :
 
@@ -68,7 +68,7 @@ Mesures sur la révision `be97b6f` [Vérifié] :
 - `rich` 15.0.0 : 1 990 erreurs avec les défauts (`strict`), 758 avec `convention = "google"`, contre 2 410 à la revue. Les 2 erreurs de plus depuis `19cac1e` sont deux `raise` nus réels, dans `console.py` et `live.py`. Les 100 fichiers restent signalés, notamment parce que 95 modules n'ont pas de docstring.
 - Les fichiers de reproduction de l'annexe du rapport 01 ne produisent plus que les erreurs attendues : avec `convention = "google"` et une ligne vide avant `"""`, il reste `hidden_in_if` (sans docstring) et `Child.run` (surcharge sans `@override`).
 
-Principaux points ouverts : backend de build (OPS-02), baseline (UX-03), publication PyPI (OPS-05).
+Principaux points ouverts : baseline (UX-03), publication PyPI (OPS-05).
 
 ## Verdict global
 
@@ -94,7 +94,7 @@ Note à la revue : révision `0957240`. Note actuelle : révision `86b2b85`, app
 | Performance | 4 | 4,5 | Workers automatiques et dossiers exclus non parcourus : stdlib de 5,1 s à 1,8 s, `rich` de 0,46 s à 0,30 s. |
 | Usage / DX | 2 | 4 | Convention `google`, suppression par entité (`# docstring-linter: ignore[...]`), codes de sortie 0 à 3, `--statistics`, `--force-exclude`, chemins relatifs à la config, couleurs maîtrisées. Manquent baseline, `--fix` et la ligne précise des erreurs. |
 | Documentation | 3 | 4 | README réécrit (installation, sortie réelle, codes de sortie, limites connues, comparatif), pages de configuration à jour et vérifiées par des tests. Manquent CHANGELOG et CONTRIBUTING. |
-| Packaging / CI | 2,5 | 3 | CI durcie (actions épinglées, permissions minimales, empreinte de dotenv-linter, lint réel des PR). Paquet renommé en `docstring_linter`. Restent le build backend, Python 3.14 seul, l'absence de PyPI et le flux beta. |
+| Packaging / CI | 2,5 | 3 | CI durcie (actions épinglées, permissions minimales, empreinte de dotenv-linter, lint réel des PR). Paquet renommé en `docstring_linter`, backend `uv_build`, Python 3.13 et plus. Reste l'absence de PyPI. |
 | Positionnement | 2,5 | 3 | La convention `google` rapproche l'outil des usages courants et le README le situe face à ruff, pydoclint et docsig. Freins restants : absent de PyPI, pas de baseline. |
 
 ## Priorités recommandées
@@ -106,7 +106,7 @@ Note à la revue : révision `0957240`. Note actuelle : révision `86b2b85`, app
 | P0 | BUG-12, BUG-13 | Normaliser les types avant comparaison (`, optional`, guillemets, `Optional[X]`) | M | Corrigé |
 | P0 | BUG-08 à BUG-10, BUG-15, BUG-16 | Corriger l'extraction AST (portées imbriquées, `raise` de variable, noms pointés, blocs `if`/`try`, premier paramètre) | M | Corrigé |
 | P0 | BUG-14 | Corriger ou supprimer la règle `indentation` | S | Corrigé |
-| P0 | OPS-01 à OPS-03 | Renommer le paquet importable, déclarer le build backend, élargir `requires-python` | S | Corrigé, Partiel, Corrigé |
+| P0 | OPS-01 à OPS-03 | Renommer le paquet importable, déclarer le build backend, élargir `requires-python` | S | Corrigé |
 | P1 | BUG-05 à BUG-07 | `select = ["ALL"]` en override, typage des valeurs de config, glob d'exclusion | S | Corrigé |
 | P1 | UX-02, UX-04 | Preset "google" moins strict, options de portée (privé, dunder, overload, property) | M | Corrigé, Partiel |
 | P1 | BUG-18, BUG-19 | Sections Napoleon à deux mots, `Returns:` sans type | M | Corrigé |
