@@ -157,7 +157,7 @@ Et pour le changelog beta, prendre le tag précédent quel qu'il soit : `git des
 
 ### OPS-11 - Matrice CI [Vérifié] - Moyenne
 
-**Statut : Partiel.** `59e52a7` : matrice 3.13, 3.14, 3.15 dans `tests.yml` (`fail-fast: false`, `UV_PYTHON` fixé par job, un artefact de couverture par version), et un job `Tests` qui résume la matrice pour garder un nom de check stable. Job Windows écarté.
+**Statut : Partiel.** `59e52a7`, `b67e1d5` : `tests.yml` lance d'abord lints et tests sur la version de dev (`vars.PYTHON_VERSION`), avec l'envoi de la couverture, puis, si ce job passe, les tests seuls sur 3.13 et 3.15 (`fail-fast: false`, `UV_PYTHON` fixé par job) ; un job `Tests` résume le tout pour garder un nom de check stable. Job Windows écarté.
 
 Une seule version Python (`vars.PYTHON_VERSION`), un seul OS (`ubuntu-latest`). Après OPS-03, ajouter une matrice de versions et au moins un job Windows : le code manipule des chemins (`Path.match`, `full_match`, `Path.resolve()` dans le format `traceback`) dont le comportement diffère selon les séparateurs [Déduit].
 
