@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from linter.config import Policy
+from docstring_linter.config import Policy
 
 from ._base import make_error
 from ._types import types_match
 
 if TYPE_CHECKING:
-    from linter.models import CodeEntity, LintError, ParsedDocstring
+    from docstring_linter.models import CodeEntity, LintError, ParsedDocstring
 
 
 def _bare(name: str) -> str:

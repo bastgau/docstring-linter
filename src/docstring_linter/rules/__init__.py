@@ -9,10 +9,10 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from linter.config import Policy
-from linter.models import CodeEntity, LintError, NodeType, ParsedDocstring
-from linter.rules._base import has_args_section, is_placeholder, make_error
-from linter.rules.args import (
+from docstring_linter.config import Policy
+from docstring_linter.models import CodeEntity, LintError, NodeType, ParsedDocstring
+from docstring_linter.rules._base import has_args_section, is_placeholder, make_error
+from docstring_linter.rules.args import (
     check_args_match,
     check_args_order,
     check_args_section,
@@ -28,8 +28,8 @@ from linter.rules.args import (
     check_yields_match,
     check_yields_section,
 )
-from linter.rules.attributes import check_attributes_match, check_attributes_section
-from linter.rules.docstring import (
+from docstring_linter.rules.attributes import check_attributes_match, check_attributes_section
+from docstring_linter.rules.docstring import (
     check_description_section,
     check_docstring_exists,
     check_imperative_mood,
@@ -39,7 +39,7 @@ from linter.rules.docstring import (
     check_summary_too_long,
     check_unknown_section,
 )
-from linter.rules.structure import (
+from docstring_linter.rules.structure import (
     check_blank_lines,
     check_empty_section,
     check_entry_spacing,
@@ -53,7 +53,7 @@ from linter.rules.structure import (
 )
 
 if TYPE_CHECKING:
-    from linter.config import LinterConfig
+    from docstring_linter.config import LinterConfig
 
 __all__ = [
     "validate_entity",

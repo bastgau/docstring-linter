@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from linter.config import Policy
-from linter.models import DocstringAttribute
+from docstring_linter.config import Policy
+from docstring_linter.models import DocstringAttribute
 
-from linter.rules import validate_entity
+from docstring_linter.rules import validate_entity
 
 from .conftest import _class, _neutral, _policy_only  # pyright: ignore[reportPrivateUsage]
 

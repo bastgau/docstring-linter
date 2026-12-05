@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from linter.models import CodeEntity, NodeType, ParsedDocstring
+from docstring_linter.models import CodeEntity, NodeType, ParsedDocstring
 
-from linter.rules import validate_entity
+from docstring_linter.rules import validate_entity
 
 from .conftest import _cfg, _func, _rule_only  # pyright: ignore[reportPrivateUsage]
 

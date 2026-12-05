@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from linter.docstring_parser import GoogleStyleParser
+from docstring_linter.docstring_parser import GoogleStyleParser
 
 PARSER = GoogleStyleParser()
 

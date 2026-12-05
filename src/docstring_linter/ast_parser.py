@@ -11,8 +11,8 @@ import re
 from pathlib import Path
 from typing import TYPE_CHECKING, TypeGuard
 
-from linter.config import POLICIES_REGISTRY, RULES_REGISTRY
-from linter.models import ArgInfo, CodeEntity, NodeType, RaiseInfo
+from docstring_linter.config import POLICIES_REGISTRY, RULES_REGISTRY
+from docstring_linter.models import ArgInfo, CodeEntity, NodeType, RaiseInfo
 
 if TYPE_CHECKING:
     from collections.abc import Iterator

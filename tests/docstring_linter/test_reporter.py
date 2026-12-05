@@ -10,11 +10,11 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 import pytest
-from linter.config import ConfigOverride, Policy
-from linter.models import LintError, NodeType
-from linter.reporter import report_cli, report_github_annotations, report_json, report_options, report_overrides, report_policies, report_rules, report_statistics, report_traceback
+from docstring_linter.config import ConfigOverride, Policy
+from docstring_linter.models import LintError, NodeType
+from docstring_linter.reporter import report_cli, report_github_annotations, report_json, report_options, report_overrides, report_policies, report_rules, report_statistics, report_traceback
 
-from linter import reporter
+from docstring_linter import reporter
 
 if TYPE_CHECKING:
     from collections.abc import Callable

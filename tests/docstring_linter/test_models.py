@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from linter.models import LintError, NodeType
+from docstring_linter.models import LintError, NodeType
 
 
 def test_lint_error_str() -> None:

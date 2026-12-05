@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from linter.config import Policy
+from docstring_linter.config import Policy
 
 from ._base import make_error
 from ._verbs import VERBS
 
 if TYPE_CHECKING:
-    from linter.models import CodeEntity, LintError, ParsedDocstring
+    from docstring_linter.models import CodeEntity, LintError, ParsedDocstring
 
 # Third-person forms the suffix rules cannot turn back into the base form
 _IRREGULAR_VERBS = {"does": "do", "goes": "go", "undoes": "undo"}

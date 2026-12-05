@@ -9,8 +9,8 @@ import sys
 from pathlib import Path
 
 import pytest
-from linter.cli import collect_python_files, lint_file
-from linter.config import LinterConfig
+from docstring_linter.cli import collect_python_files, lint_file
+from docstring_linter.config import LinterConfig
 
 _SRC = str(Path(__file__).parent.parent.parent / "src")
 _ENV = {**os.environ, "PYTHONPATH": _SRC}
@@ -123,7 +123,7 @@ def test_collect_python_files_exclude_pattern(tmp_path: Path) -> None:
 def test_cli_list_rules_exit_zero(tmp_path: Path) -> None:
     """--list-rules: exits with code 0 and prints rule names."""
     result = subprocess.run(
-        [sys.executable, "-m", "linter.cli", "--list-rules"],
+        [sys.executable, "-m", "docstring_linter.cli", "--list-rules"],
         capture_output=True,
         text=True,
         check=False,
@@ -145,7 +145,7 @@ def test_cli_valid_file_exit_zero(tmp_path: Path) -> None:
     f = tmp_path / "valid.py"
     f.write_text(_VALID_SOURCE, encoding="utf-8")
     result = subprocess.run(  # noqa: S603
-        [sys.executable, "-m", "linter.cli", str(f)],
+        [sys.executable, "-m", "docstring_linter.cli", str(f)],
         capture_output=True,
         text=True,
         check=False,
@@ -165,7 +165,7 @@ def test_cli_invalid_file_exit_one(tmp_path: Path) -> None:
     f = tmp_path / "invalid.py"
     f.write_text(_INVALID_SOURCE, encoding="utf-8")
     result = subprocess.run(  # noqa: S603
-        [sys.executable, "-m", "linter.cli", str(f)],
+        [sys.executable, "-m", "docstring_linter.cli", str(f)],
         capture_output=True,
         text=True,
         check=False,
@@ -186,7 +186,7 @@ def test_cli_syntax_error_no_crash(tmp_path: Path) -> None:
     f = tmp_path / "bad.py"
     f.write_text(_SYNTAX_ERROR_SOURCE, encoding="utf-8")
     result = subprocess.run(  # noqa: S603
-        [sys.executable, "-m", "linter.cli", str(f)],
+        [sys.executable, "-m", "docstring_linter.cli", str(f)],
         capture_output=True,
         text=True,
         check=False,
@@ -207,7 +207,7 @@ def test_cli_json_output_valid_file(tmp_path: Path) -> None:
     src = tmp_path / "valid.py"
     src.write_text(_VALID_SOURCE, encoding="utf-8")
     result = subprocess.run(  # noqa: S603
-        [sys.executable, "-m", "linter.cli", str(src), "--format", "json"],
+        [sys.executable, "-m", "docstring_linter.cli", str(src), "--format", "json"],
         capture_output=True,
         text=True,
         check=False,
@@ -225,7 +225,7 @@ def test_cli_json_output_invalid_file(tmp_path: Path) -> None:
     src = tmp_path / "invalid.py"
     src.write_text(_INVALID_SOURCE, encoding="utf-8")
     result = subprocess.run(  # noqa: S603
-        [sys.executable, "-m", "linter.cli", str(src), "--format", "json"],
+        [sys.executable, "-m", "docstring_linter.cli", str(src), "--format", "json"],
         capture_output=True,
         text=True,
         check=False,
@@ -251,7 +251,7 @@ def test_cli_github_annotations_valid_file(tmp_path: Path) -> None:
     src = tmp_path / "valid.py"
     src.write_text(_VALID_SOURCE, encoding="utf-8")
     result = subprocess.run(  # noqa: S603
-        [sys.executable, "-m", "linter.cli", str(src), "--format", "github-annotations"],
+        [sys.executable, "-m", "docstring_linter.cli", str(src), "--format", "github-annotations"],
         capture_output=True,
         text=True,
         check=False,
@@ -267,7 +267,7 @@ def test_cli_github_annotations_invalid_file(tmp_path: Path) -> None:
     src = tmp_path / "invalid.py"
     src.write_text(_INVALID_SOURCE, encoding="utf-8")
     result = subprocess.run(  # noqa: S603
-        [sys.executable, "-m", "linter.cli", str(src), "--format", "github-annotations"],
+        [sys.executable, "-m", "docstring_linter.cli", str(src), "--format", "github-annotations"],
         capture_output=True,
         text=True,
         check=False,

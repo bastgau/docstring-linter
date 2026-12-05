@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 import pytest
-from linter.config import (
+from docstring_linter.config import (
     ALWAYS_ON,
     OPTIONS_REGISTRY,
     RULES_REGISTRY,

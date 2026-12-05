@@ -15,12 +15,12 @@ from concurrent.futures import ProcessPoolExecutor
 from importlib.metadata import version
 from pathlib import Path
 
-from linter.ast_parser import IgnoreCommentError, parse_file
-from linter.config import ALWAYS_ON, CONVENTIONS, OPTIONS_REGISTRY, POLICIES_REGISTRY, RULES_CATEGORIES, RULES_REGISTRY, LinterConfig, load_config, path_matches
-from linter.docstring_parser import GoogleStyleParser
-from linter.models import LintError, NodeType
-from linter.reporter import report_cli, report_github_annotations, report_json, report_options, report_overrides, report_policies, report_rules, report_statistics, report_traceback
-from linter.rules import validate_entity
+from docstring_linter.ast_parser import IgnoreCommentError, parse_file
+from docstring_linter.config import ALWAYS_ON, CONVENTIONS, OPTIONS_REGISTRY, POLICIES_REGISTRY, RULES_CATEGORIES, RULES_REGISTRY, LinterConfig, load_config, path_matches
+from docstring_linter.docstring_parser import GoogleStyleParser
+from docstring_linter.models import LintError, NodeType
+from docstring_linter.reporter import report_cli, report_github_annotations, report_json, report_options, report_overrides, report_policies, report_rules, report_statistics, report_traceback
+from docstring_linter.rules import validate_entity
 
 
 def collect_python_files(paths: list[str], exclude_patterns: list[str], base_dir: Path, *, force_exclude: bool = False) -> list[str]:
