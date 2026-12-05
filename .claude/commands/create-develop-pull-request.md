@@ -9,6 +9,7 @@ Prepare and create a pull request for the current branch.
 3. Run `git diff <base>...HEAD --stat` to list changed files
 4. Pick the most appropriate label from this list:
    - `pr:chore` — maintenance or tooling change
+   - `pr:ci/cd` — CI workflows or pipeline change
    - `pr:docs` — documentation
    - `pr:feat` — new feature
    - `pr:fix` — bug fix
