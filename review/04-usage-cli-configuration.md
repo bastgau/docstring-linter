@@ -40,7 +40,7 @@ Scénario : un projet existant, documenté en Google style "classique", lance l'
 | UX-10 | Haute | Hook pre-commit inutilisable sans Python 3.14 par défaut | Partiel |
 | UX-11 | Moyenne | GitHub Action : injection, build à chaque run, Python à fournir | Partiel |
 | UX-12 | Basse | Identifiants de politiques affichés comme des règles | Écarté |
-| UX-13 | Basse | Pas de `--version`, pas de `--explain` | Partiel |
+| UX-13 | Basse | Pas de `--version`, pas de `--explain` | Corrigé |
 
 ### UX-01 - Suppression inline [Vérifié] - Critique
 
@@ -222,7 +222,7 @@ Une erreur `[returns_section]` ressemble à une règle ; `ignore = ["returns_sec
 
 ### UX-13 - `--version`, `--explain` [Vérifié] - Basse
 
-**Statut : Partiel.** `--version` reporté : la version sera gérée plus tard par la CI/CD (voir OPS-04). `--explain` écarté ; à la place, `--list-rules` affiche les règles always-on dans une section dédiée (`4d68f9a`).
+**Statut : Corrigé.** `--version` lit la version du paquet installé (`600c401`) : la version du tag dans un wheel de release, `0.0.0` installé depuis Git ou en local (voir OPS-04) [Vérifié : wheel construit après `uv version v1.2.3`, `--version` affiche `docstring-linter 1.2.3`]. `--explain` écarté ; à la place, `--list-rules` affiche les règles always-on dans une section dédiée (`4d68f9a`).
 
 Pas de `--version` (utile pour les rapports de bug et le débogage pre-commit). Pas d'équivalent à `ruff rule <code>` pour afficher la doc d'une règle depuis le terminal ; `--list-rules` masque les règles always-on, alors qu'elles apparaissent dans les sorties.
 

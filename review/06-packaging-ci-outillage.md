@@ -7,7 +7,7 @@
 | OPS-01 | Critique | Paquet importable nommé `linter` | Reporté |
 | OPS-02 | Haute | Pas de `[build-system]`, backend setuptools legacy, licence dépréciée | Reporté |
 | OPS-03 | Haute | `requires-python = ">=3.14,<3.15"` | Reporté |
-| OPS-04 | Basse | Version statique `0.1.0`, pas de `--version` | Partiel |
+| OPS-04 | Basse | Version statique `0.1.0`, pas de `--version` | Corrigé |
 | OPS-05 | Haute | Absent de PyPI malgré le job de publication | Reporté |
 | OPS-06 | Haute | Flux de release beta cassé, changelog beta incorrect | Écarté |
 | OPS-07 | Moyenne | Chaîne d'approvisionnement de la CI | Corrigé |
@@ -80,7 +80,7 @@ Recommandation : `requires-python = ">=3.10"` (ou `>=3.12` pour limiter l'effort
 
 ### OPS-04 - Version [Vérifié] - Basse
 
-**Statut : Partiel.** `pyproject.toml` déclare le placeholder `0.0.0` (`6f9161d`) : la version n'est posée qu'au build de release, depuis le tag, et rien n'est commité [Vérifié : `uv version v1.2.3 --dry-run` donne `0.0.0 => 1.2.3`]. `--version` reste à faire. Constat d'origine : `pyproject.toml` déclarait `0.1.0`, y compris au tag `v0.9.0` [Vérifié par `git show v0.9.0:pyproject.toml`].
+**Statut : Corrigé.** `pyproject.toml` déclare le placeholder `0.0.0` (`6f9161d`) : la version n'est posée qu'au build de release, depuis le tag, et rien n'est commité [Vérifié : `uv version v1.2.3 --dry-run` donne `0.0.0 => 1.2.3`]. `--version` affiche la version du paquet installé (`600c401`), donc `0.0.0` hors d'un wheel de release : une version tirée de Git n'est pas retenue. Constat d'origine : `pyproject.toml` déclarait `0.1.0`, y compris au tag `v0.9.0` [Vérifié par `git show v0.9.0:pyproject.toml`].
 
 `version = "0.1.0"` est figée ; la CI la remplace au build depuis le tag (`uv version ${{ github.ref_name }}`, `publish-release.yml`). En local et depuis Git, l'outil se déclare `0.1.0` alors que le dernier tag est `v0.9.0`. Aucun `--version`.
 

@@ -57,10 +57,10 @@ Gravité : **Critique** (résultat faux ou CI verte à tort), **Haute** (bloque 
 | 01 - Bugs (BUG) | 23 | 0 | 0 | 0 | 0 | 23 |
 | 02 - Architecture (ARCH) | 8 | 2 | 0 | 0 | 0 | 10 |
 | 03 - Performance (PERF) | 3 | 0 | 0 | 3 | 0 | 6 |
-| 04 - Usage (UX) | 4 | 5 | 3 | 1 | 0 | 13 |
+| 04 - Usage (UX) | 5 | 4 | 3 | 1 | 0 | 13 |
 | 05 - Documentation (DOC) | 7 | 0 | 2 | 1 | 0 | 10 |
-| 06 - Packaging et CI (OPS) | 4 | 1 | 5 | 3 | 0 | 13 |
-| **Total** | **49** | **8** | **10** | **8** | **0** | **75** |
+| 06 - Packaging et CI (OPS) | 5 | 0 | 5 | 3 | 0 | 13 |
+| **Total** | **51** | **6** | **10** | **8** | **0** | **75** |
 
 Mesures sur la révision `be97b6f` [Vérifié] :
 
