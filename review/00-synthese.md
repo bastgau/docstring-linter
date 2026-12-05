@@ -48,7 +48,7 @@ Gravité : **Critique** (résultat faux ou CI verte à tort), **Haute** (bloque 
 |---|---|
 | Corrigé | Proposition appliquée, revérifiée sur le code actuel. |
 | Partiel | Une partie appliquée ; le reste est détaillé sous le point. |
-| Reporté | Reporté explicitement (lot 0, baseline, PyPI, ligne des erreurs, autofix, CHANGELOG et CONTRIBUTING, liens du README). |
+| Reporté | Reporté explicitement (lot 0, baseline, PyPI, ligne des erreurs, autofix, CHANGELOG et CONTRIBUTING). |
 | Écarté | Décision de ne pas appliquer. |
 | Non traité | Pas encore discuté. |
 
@@ -58,9 +58,9 @@ Gravité : **Critique** (résultat faux ou CI verte à tort), **Haute** (bloque 
 | 02 - Architecture (ARCH) | 8 | 2 | 0 | 0 | 0 | 10 |
 | 03 - Performance (PERF) | 3 | 0 | 0 | 3 | 0 | 6 |
 | 04 - Usage (UX) | 5 | 4 | 3 | 1 | 0 | 13 |
-| 05 - Documentation (DOC) | 7 | 0 | 2 | 1 | 0 | 10 |
+| 05 - Documentation (DOC) | 8 | 0 | 1 | 1 | 0 | 10 |
 | 06 - Packaging et CI (OPS) | 5 | 0 | 5 | 3 | 0 | 13 |
-| **Total** | **51** | **6** | **10** | **8** | **0** | **75** |
+| **Total** | **52** | **6** | **9** | **8** | **0** | **75** |
 
 Mesures sur la révision `be97b6f` [Vérifié] :
 
