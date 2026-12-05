@@ -26,6 +26,7 @@ jobs:
             refactor
             test
             chore
+            ci
           requireScope: false
           subjectPattern: ^[a-z].+$
           subjectPatternError: "Subject must start with a lowercase letter."

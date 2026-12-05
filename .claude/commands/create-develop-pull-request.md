@@ -18,7 +18,7 @@ Prepare and create a pull request for the current branch.
    - `pr:test` — tests
 5. Suggest a PR title following the commitlint rules from `.commitlintrc.mjs`:
    - Format: `type: subject`
-   - Allowed types: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`
+   - Allowed types: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `ci`
    - No scope, subject in lowercase, between 15 and 100 characters, no trailing period
 6. Write a PR body with the following format:
 
