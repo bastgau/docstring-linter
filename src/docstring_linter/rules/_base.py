@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from linter.models import CodeEntity, LintError
-from linter.sections import canonical_section, section_header
+from docstring_linter.models import CodeEntity, LintError
+from docstring_linter.sections import canonical_section, section_header
 
 
 def make_error(entity: CodeEntity, rule: str, message: str) -> LintError:

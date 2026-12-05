@@ -7,7 +7,7 @@ import dataclasses
 import re
 from pathlib import Path
 
-from linter.config import (
+from docstring_linter.config import (
     ALWAYS_ON,
     CONFIG_KEYS,
     CONVENTIONS,
@@ -64,7 +64,7 @@ def test_every_rule_and_policy_documented() -> None:
 
 def test_every_rule_reported_by_the_rules_package() -> None:
     """Each rule identifier is written as a string literal in the rules package, where errors are made."""
-    source = "".join(path.read_text(encoding="utf-8") for path in (_ROOT / "src" / "linter" / "rules").glob("*.py"))
+    source = "".join(path.read_text(encoding="utf-8") for path in (_ROOT / "src" / "docstring_linter" / "rules").glob("*.py"))
     missing = [rule for rule in RULES_REGISTRY if f'"{rule}"' not in source]
     assert not missing
 
@@ -95,8 +95,8 @@ def test_override_options_documented() -> None:
 
 
 def test_every_test_function_listed_in_tests_md() -> None:
-    """TESTS.md has one row per test function of tests/linter, and no row for a missing one."""
-    tests_dir = _ROOT / "tests" / "linter"
+    """TESTS.md has one row per test function of tests/docstring_linter, and no row for a missing one."""
+    tests_dir = _ROOT / "tests" / "docstring_linter"
     functions = {
         (path.relative_to(tests_dir).as_posix(), node.name)
         for path in tests_dir.rglob("test_*.py")

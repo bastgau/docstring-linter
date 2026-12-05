@@ -11,13 +11,13 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import pytest
-from linter.cli import _resolve_workers, collect_python_files, lint_file, main, merge_cli_into_config, run  # pyright: ignore[reportPrivateUsage]
-from linter.config import ALWAYS_ON, RULES_CATEGORIES, RULES_REGISTRY, LinterConfig
+from docstring_linter.cli import _resolve_workers, collect_python_files, lint_file, main, merge_cli_into_config, run  # pyright: ignore[reportPrivateUsage]
+from docstring_linter.config import ALWAYS_ON, RULES_CATEGORIES, RULES_REGISTRY, LinterConfig
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from linter.models import LintError
+    from docstring_linter.models import LintError
 
 _VALID_SOURCE = '''\
 """Module docstring."""
@@ -301,7 +301,7 @@ def test_run_internal_error_returns_three(tmp_path: Path, capsys: pytest.Capture
             raise RuntimeError(msg)
         return real_lint_file(filepath, config)
 
-    monkeypatch.setattr("linter.cli.lint_file", failing_lint_file)
+    monkeypatch.setattr("docstring_linter.cli.lint_file", failing_lint_file)
     config = LinterConfig()
     config.workers = 1
     config.output_format = "text"
@@ -402,7 +402,7 @@ def test_main_closed_output_pipe_exits_quietly(tmp_path: Path) -> None:
     """Output pipe closed before the report is written: exit 1 without a traceback."""
     f = tmp_path / "bad.py"
     f.write_text("def f():\n    pass\n", encoding="utf-8")
-    with subprocess.Popen([sys.executable, "-m", "linter.cli", str(f)], stdout=subprocess.PIPE, stderr=subprocess.PIPE) as proc:  # noqa: S603
+    with subprocess.Popen([sys.executable, "-m", "docstring_linter.cli", str(f)], stdout=subprocess.PIPE, stderr=subprocess.PIPE) as proc:  # noqa: S603
         assert proc.stdout is not None
         proc.stdout.close()
         _, stderr = proc.communicate()

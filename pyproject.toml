@@ -51,7 +51,7 @@ summary_max_length=120
 [[tool.docstring-linter.overrides]]
 paths = [
     "src/**",
-    "tests/linter/rules/conftest.py"
+    "tests/docstring_linter/rules/conftest.py"
 ]
 
 [tool.pytest.ini_options]
@@ -69,7 +69,7 @@ fail_under = 90
 [tool.ruff]
 target-version = "py313"
 line-length = 200
-src = ["src/linter", "tests"]
+src = ["src/docstring_linter", "tests"]
 
 [tool.ruff.lint]
 select = ["ALL"]
@@ -82,9 +82,9 @@ ignore = [
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**/*.py" = ["S101", "D104", "PLR2004"] # assert authorized in unit tests
-"src/linter/cli.py" = ["T201"] # `print` found
-"src/linter/reporter.py" = ["T201"] # `print` found
-"src/linter/models.py" = ["PIE807"]
+"src/docstring_linter/cli.py" = ["T201"] # `print` found
+"src/docstring_linter/reporter.py" = ["T201"] # `print` found
+"src/docstring_linter/models.py" = ["PIE807"]
 
 [tool.ruff.format]
 quote-style = "double"
@@ -114,7 +114,7 @@ package = true
 required-version = ">=0.11.24"
 
 [project.scripts]
-docstring-linter = "linter.cli:main"
+docstring-linter = "docstring_linter.cli:main"
 
 [dependency-groups]
 dev = [

@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 import pytest
-from linter.config import Policy
-from linter.models import ArgInfo, DocstringArg, DocstringRaise, DocstringReturn, NodeType, ParsedDocstring, RaiseInfo
+from docstring_linter.config import Policy
+from docstring_linter.models import ArgInfo, DocstringArg, DocstringRaise, DocstringReturn, NodeType, ParsedDocstring, RaiseInfo
 
-from linter.rules import validate_entity
+from docstring_linter.rules import validate_entity
 
 from .conftest import _class, _func, _neutral, _policy_only, _rule_only  # pyright: ignore[reportPrivateUsage]
 

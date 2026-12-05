@@ -4,7 +4,7 @@
 
 | ID | Gravité | Sujet | Statut |
 |---|---|---|---|
-| OPS-01 | Critique | Paquet importable nommé `linter` | Reporté |
+| OPS-01 | Critique | Paquet importable nommé `linter` | Corrigé |
 | OPS-02 | Haute | Pas de `[build-system]`, backend setuptools legacy, licence dépréciée | Partiel |
 | OPS-03 | Haute | `requires-python = ">=3.14,<3.15"` | Corrigé |
 | OPS-04 | Basse | Version statique `0.1.0`, pas de `--version` | Corrigé |
@@ -20,7 +20,7 @@
 
 ### OPS-01 - Nom du paquet importable [Vérifié] - Critique
 
-**Statut : Reporté.** Lot 0.
+**Statut : Corrigé.** `0644b5e` : paquet renommé en `src/docstring_linter/`, tests en `tests/docstring_linter/`, `[project.scripts] docstring-linter = "docstring_linter.cli:main"`, `ruff.src`, per-file-ignores, `pyrightconfig.json` et chaînes de module des tests mis à jour [Vérifié : 615 tests, groupes prek `github-src` et `github-tests` ; le wheel de `uv build` ne contient que `docstring_linter/`, `top_level.txt` vaut `docstring_linter` ; `docstring-linter --version` et `python -m docstring_linter.cli --list-rules` fonctionnent].
 
 Le wheel installe un paquet top-level `linter` :
 

@@ -8,14 +8,14 @@ from __future__ import annotations
 import ast
 import re
 
-from linter.models import (
+from docstring_linter.models import (
     DocstringArg,
     DocstringAttribute,
     DocstringRaise,
     DocstringReturn,
     ParsedDocstring,
 )
-from linter.sections import canonical_section, section_header
+from docstring_linter.sections import canonical_section, section_header
 
 
 class GoogleStyleParser:

@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import re
 
-from linter.config import Policy
-from linter.models import CodeEntity, LintError, NodeType
-from linter.rules._base import extract_section_headers, make_error
-from linter.sections import ENTRY_SECTIONS, KNOWN_SECTIONS, SECTION_ALIASES, SECTION_HEADER_RE, SECTION_ORDER, canonical_section, section_header
+from docstring_linter.config import Policy
+from docstring_linter.models import CodeEntity, LintError, NodeType
+from docstring_linter.rules._base import extract_section_headers, make_error
+from docstring_linter.sections import ENTRY_SECTIONS, KNOWN_SECTIONS, SECTION_ALIASES, SECTION_HEADER_RE, SECTION_ORDER, canonical_section, section_header
 
 _SECTION_INDENT = 4
 

@@ -7,7 +7,7 @@ import textwrap
 from pathlib import Path  # noqa: TC003
 
 import pytest
-from linter.ast_parser import _extract_args, _extract_class_attributes, _is_empty_init, _scan_body, parse_file  # pyright: ignore[reportPrivateUsage]
+from docstring_linter.ast_parser import _extract_args, _extract_class_attributes, _is_empty_init, _scan_body, parse_file  # pyright: ignore[reportPrivateUsage]
 
 
 def _parse_func(source: str) -> ast.FunctionDef:

@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import copy
 
-from linter.config import POLICIES_REGISTRY, LinterConfig, Policy
-from linter.models import ArgInfo, CodeEntity, NodeType, ParsedDocstring, RaiseInfo
+from docstring_linter.config import POLICIES_REGISTRY, LinterConfig, Policy
+from docstring_linter.models import ArgInfo, CodeEntity, NodeType, ParsedDocstring, RaiseInfo
 
 CONFIG = LinterConfig()
 

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import pytest
-from linter.rules._types import types_match  # pyright: ignore[reportPrivateUsage]
+from docstring_linter.rules._types import types_match  # pyright: ignore[reportPrivateUsage]
 
 
 @pytest.mark.parametrize(

@@ -3,7 +3,7 @@
   "venvPath": ".",
   "venv": "/workspaces/docstring-linter/.venv",
   "include": [
-    "src/linter"
+    "src/docstring_linter"
   ],
   "typeCheckingMode": "strict",
   "strictListInference": true,

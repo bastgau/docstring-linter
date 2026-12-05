@@ -4,12 +4,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from linter.config import Policy
+from docstring_linter.config import Policy
 
 from ._base import make_error
 
 if TYPE_CHECKING:
-    from linter.models import CodeEntity, LintError, ParsedDocstring
+    from docstring_linter.models import CodeEntity, LintError, ParsedDocstring
 
 
 def check_attributes_section(entity: CodeEntity, parsed_doc: ParsedDocstring | None, policy: Policy) -> list[LintError]:

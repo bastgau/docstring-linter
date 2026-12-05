@@ -1,6 +1,6 @@
 # Test Plan
 
-This file lists the test functions of the `docstring-linter` project, a parametrized test counting once. Each entry shows the test file, the function name, and a description of the case covered. `tests/linter/test_registries.py` checks that every test function has its row. Tests are organized by tested module and by rule or feature.
+This file lists the test functions of the `docstring-linter` project, a parametrized test counting once. Each entry shows the test file, the function name, and a description of the case covered. `tests/docstring_linter/test_registries.py` checks that every test function has its row. Tests are organized by tested module and by rule or feature.
 
 ## test_parser.py -- GoogleStyleParser
 
@@ -861,7 +861,7 @@ This file lists the test functions of the `docstring-linter` project, a parametr
 | `test_registries.py` | `test_every_listed_option_is_a_typed_config_field` | Each option shown by --list-rules is a LinterConfig field, typed unless it is the convention or a scope flag. |
 | `test_registries.py` | `test_every_config_key_documented` | The key table of docs/configuration.md has one row per accepted key, scope flags spelled out. |
 | `test_registries.py` | `test_override_options_documented` | The override section of docs/configuration.md names exactly the options an override may carry. |
-| `test_registries.py` | `test_every_test_function_listed_in_tests_md` | TESTS.md has one row per test function of tests/linter, and no row for a missing one. |
+| `test_registries.py` | `test_every_test_function_listed_in_tests_md` | TESTS.md has one row per test function of tests/docstring_linter, and no row for a missing one. |
 
 ## test_models.py -- models
 

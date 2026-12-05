@@ -37,7 +37,7 @@ Priorities range from 1 (low) to 10 (high).
 ## Documentation
 
 - [x] Keep `TESTS.md` in sync with the test suite -- **6**
-  Still written by hand, one row per test function; `tests/linter/test_registries.py` fails when a test function has no row or a row has no test.
+  Still written by hand, one row per test function; `tests/docstring_linter/test_registries.py` fails when a test function has no row or a row has no test.
 - [x] Align the version -- **5**
   `pyproject.toml` declares the placeholder `0.0.0`: the release workflow sets the version from the tag at build time (`uv version`), nothing is committed. `--version` reads the installed package metadata, so it shows `0.0.0` outside a release build (review point OPS-04).
 

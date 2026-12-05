@@ -13,11 +13,11 @@ from collections import Counter
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from linter.config import Policy
+from docstring_linter.config import Policy
 
 if TYPE_CHECKING:
-    from linter.config import ConfigOverride
-    from linter.models import LintError
+    from docstring_linter.config import ConfigOverride
+    from docstring_linter.models import LintError
 
 
 # ANSI codes only reach a terminal, and never when NO_COLOR holds a value (https://no-color.org)

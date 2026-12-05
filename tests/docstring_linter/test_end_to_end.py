@@ -7,11 +7,11 @@ from pathlib import Path  # noqa: TC003
 from typing import TYPE_CHECKING
 
 import pytest
-from linter.cli import lint_file
-from linter.config import LinterConfig, _parse_toml_config  # pyright: ignore[reportPrivateUsage]
+from docstring_linter.cli import lint_file
+from docstring_linter.config import LinterConfig, _parse_toml_config  # pyright: ignore[reportPrivateUsage]
 
 if TYPE_CHECKING:
-    from linter.models import LintError
+    from docstring_linter.models import LintError
 
 
 def _lint(tmp_path: Path, source: str, config: LinterConfig | None = None) -> list[tuple[str, str]]:
