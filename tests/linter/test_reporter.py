@@ -5,7 +5,7 @@ import io
 import json
 import sys
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import pytest
 from linter.config import ConfigOverride, Policy
@@ -13,6 +13,9 @@ from linter.models import LintError, NodeType
 from linter.reporter import report_cli, report_github_annotations, report_json, report_options, report_overrides, report_policies, report_rules, report_statistics, report_traceback
 
 from linter import reporter
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 
 def _error(rule: str = "args_match", line: int = 10, filepath: str = "src/foo.py") -> LintError:
@@ -199,6 +202,30 @@ def test_report_github_annotations_sorted(capsys: pytest.CaptureFixture[str]) ->
     assert ",line=5," in lines[1]
     assert "src/b.py" in lines[2]
     assert "3 errors" in lines[3]
+
+
+# ---------------------------------------------------------------------------
+# quiet
+# ---------------------------------------------------------------------------
+
+_QUIET_REPORTERS = [report_traceback, report_cli, report_statistics, report_github_annotations]
+
+
+@pytest.mark.parametrize("report", _QUIET_REPORTERS)
+def test_report_quiet_no_errors_prints_nothing(capsys: pytest.CaptureFixture[str], report: Callable[..., None]) -> None:
+    """Quiet, no errors: nothing printed, not even the 0 errors line."""
+    report([], files_checked=3, quiet=True)
+    assert not capsys.readouterr().out
+
+
+@pytest.mark.parametrize("report", _QUIET_REPORTERS)
+def test_report_quiet_errors_without_summary(capsys: pytest.CaptureFixture[str], report: Callable[..., None]) -> None:
+    """Quiet, with errors: the errors are printed, without the leading blank line and the closing summary."""
+    report([_error("args_match", line=7)], files_checked=1, quiet=True)
+    out = capsys.readouterr().out
+    assert "args_match" in out
+    assert "checked" not in out
+    assert out.lstrip("\n") == out
 
 
 # ---------------------------------------------------------------------------

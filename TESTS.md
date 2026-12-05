@@ -617,6 +617,7 @@ This file lists the test functions of the `docstring-linter` project, a parametr
 | `test_cli.py` | `test_run_parallel_workers` | Two workers on two files: errors from every file are collected. |
 | `test_cli.py` | `test_run_with_json_output` | Run with output_format=json: JSON report is printed to stdout. |
 | `test_cli.py` | `test_run_statistics_counts_errors_per_rule` | Run with statistics: one count per rule instead of each error, same exit code. |
+| `test_cli.py` | `test_run_quiet_no_files_prints_nothing` | Quiet run on a directory without .py files: nothing printed, run returns 0. |
 
 ### main / --list-rules
 
@@ -624,6 +625,7 @@ This file lists the test functions of the `docstring-linter` project, a parametr
 |---|---|---|
 | `test_cli.py` | `test_list_rules_google_convention_disabled_rules` | --list-rules with the google convention: its disabled rules are counted and labelled as disabled by default. |
 | `test_cli.py` | `test_main_config_line_on_stderr` | Text format: the Config line goes to stderr, stdout only holds the report. |
+| `test_cli.py` | `test_main_quiet_prints_only_errors` | --quiet: no Config line on stderr and no summary on stdout, the errors and the exit code stay. |
 | `test_cli.py` | `test_main_invalid_config_value` | Invalid value in the config file: prints a configuration error and exits with 2. |
 | `test_cli.py` | `test_main_missing_config_file` | --config pointing to a missing file: prints a configuration error and exits with 2. |
 | `test_cli.py` | `test_main_statistics_rejected_with_json` | --statistics with a machine-readable format: error on stderr and exit 2. |
@@ -676,6 +678,13 @@ This file lists the test functions of the `docstring-linter` project, a parametr
 | `test_reporter.py` | `test_report_github_annotations_no_errors` | No errors: summary line only. |
 | `test_reporter.py` | `test_report_github_annotations_format` | Single error: annotation followed by summary. |
 | `test_reporter.py` | `test_report_github_annotations_sorted` | Multiple errors: sorted by filepath then line, summary at end. |
+
+### quiet (report_traceback, report_cli, report_statistics, report_github_annotations)
+
+| Fichier | Fonction | Description |
+|---|---|---|
+| `test_reporter.py` | `test_report_quiet_no_errors_prints_nothing` | Quiet, no errors: nothing printed, not even the 0 errors line. |
+| `test_reporter.py` | `test_report_quiet_errors_without_summary` | Quiet, with errors: the errors are printed, without the leading blank line and the closing summary. |
 
 ### report_overrides
 

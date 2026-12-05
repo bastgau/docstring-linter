@@ -455,6 +455,28 @@ def test_main_config_line_on_stderr(tmp_path: Path, capsys: pytest.CaptureFixtur
     assert "1 file checked, 0 errors." in captured.out
 
 
+def test_main_quiet_prints_only_errors(tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch) -> None:
+    """--quiet: no Config line on stderr and no summary on stdout, the errors and the exit code stay."""
+    config = tmp_path / "linter.toml"
+    config.write_text("", encoding="utf-8")
+    (tmp_path / "bad.py").write_text('"""Module."""\n\n\ndef foo() -> int:\n    pass\n', encoding="utf-8")
+    monkeypatch.setattr(sys, "argv", ["docstring-linter", str(tmp_path / "bad.py"), "--config", str(config), "--format", "text", "--quiet"])
+    with pytest.raises(SystemExit) as exc:
+        main()
+
+    assert exc.value.code == 1
+    captured = capsys.readouterr()
+    assert "Config:" not in captured.err
+    assert "[docstring_exists]" in captured.out
+    assert "checked" not in captured.out
+
+
+def test_run_quiet_no_files_prints_nothing(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Quiet run on a directory without .py files: nothing printed, run returns 0."""
+    assert run([str(tmp_path)], LinterConfig(), quiet=True) == 0
+    assert not capsys.readouterr().out
+
+
 def test_main_invalid_config_value(tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch) -> None:
     """Invalid value in the config file: prints a configuration error and exits with 2."""
     f = tmp_path / "bad.toml"

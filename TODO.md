@@ -24,7 +24,7 @@ Priorities range from 1 (low) to 10 (high).
   Unknown key at the top level, in `[scope]` or in an override, unknown rule name in `select` / `ignore`, always-on rule in `ignore`, invalid `style` or policy value: error on stderr and exit code 2 before any file is read.
 - [x] Per-directory configuration -- `[[tool.docstring-linter.overrides]]` with `paths` -- **7**
   `full_match` globs, last matching block wins, `ignore` removes and `select` replaces, `scope.*` and run-level settings rejected in an override.
-- [ ] `--quiet` -- print only the errors, without the summary and the config line -- **5**
+- [x] `--quiet` -- print only the errors, without the summary and the config line -- **5**
 - [ ] `--watch` -- rerun automatically on modified files -- **3**
 
 ## Parser

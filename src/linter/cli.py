@@ -187,7 +187,7 @@ def _resolve_workers(workers: int, file_count: int) -> int:
     return workers
 
 
-def _report(errors: list[LintError], files_checked: int, output_format: str, *, statistics: bool) -> None:
+def _report(errors: list[LintError], files_checked: int, output_format: str, *, statistics: bool, quiet: bool) -> None:
     """Print the lint results in the requested format.
 
     Args:
@@ -195,24 +195,25 @@ def _report(errors: list[LintError], files_checked: int, output_format: str, *, 
         files_checked (int): Total number of files checked.
         output_format (str): Output format name.
         statistics (bool): Report the number of errors per rule instead of each error.
+        quiet (bool): Print only the errors, without the closing summary. The json format is unchanged.
 
     Returns:
         None
 
     """
     if statistics:
-        report_statistics(errors, files_checked)
+        report_statistics(errors, files_checked, quiet=quiet)
     elif output_format == "json":
         report_json(errors, files_checked)
     elif output_format == "github-annotations":
-        report_github_annotations(errors, files_checked)
+        report_github_annotations(errors, files_checked, quiet=quiet)
     elif output_format == "text":
-        report_cli(errors, files_checked)
+        report_cli(errors, files_checked, quiet=quiet)
     else:
-        report_traceback(errors, files_checked)
+        report_traceback(errors, files_checked, quiet=quiet)
 
 
-def run(paths: list[str], config: LinterConfig, *, statistics: bool = False, force_exclude: bool = False) -> int:
+def run(paths: list[str], config: LinterConfig, *, statistics: bool = False, force_exclude: bool = False, quiet: bool = False) -> int:
     """Collect files, lint them, and report results.
 
     Args:
@@ -220,6 +221,7 @@ def run(paths: list[str], config: LinterConfig, *, statistics: bool = False, for
         config (LinterConfig): Linter configuration.
         statistics (bool): Report the number of errors per rule instead of each error.
         force_exclude (bool): Apply the exclusions to explicitly given files too.
+        quiet (bool): Print only the errors, without the summary.
 
     Returns:
         int: Exit code -- 0 if no errors, 1 on lint errors, 2 if a path is missing or a file could not be analysed, 3 on an internal error.
@@ -233,7 +235,8 @@ def run(paths: list[str], config: LinterConfig, *, statistics: bool = False, for
 
     files = collect_python_files(paths, config.exclude_patterns, config.base_dir, force_exclude=force_exclude)
     if not files:
-        print("No Python files found.")
+        if not quiet:
+            print("No Python files found.")
         return 0
 
     workers = _resolve_workers(config.workers, len(files))
@@ -250,7 +253,7 @@ def run(paths: list[str], config: LinterConfig, *, statistics: bool = False, for
 
     all_errors = [error for errors, _, _ in results for error in errors]
 
-    _report(all_errors, len(files), config.output_format, statistics=statistics)
+    _report(all_errors, len(files), config.output_format, statistics=statistics, quiet=quiet)
 
     # the most serious outcome wins: internal error 3, unreadable file 2, lint errors 1
     return max([code for _, _, code in results] + [1 if all_errors else 0])
@@ -274,6 +277,7 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--exclude", nargs="*", default=None, help="Glob patterns to exclude (overrides pyproject.toml).")
     parser.add_argument("--force-exclude", action="store_true", help="Apply the exclusions to files given explicitly too, as pre-commit does.")
     parser.add_argument("--statistics", action="store_true", help="Report the number of errors per rule instead of each error (traceback and text formats).")
+    parser.add_argument("--quiet", action="store_true", help="Print only the errors, without the config line and the summary (no effect on the json format).")
     parser.add_argument("--workers", type=int, default=None, help="Number of parallel workers (0 = auto, the default; 1 = sequential). Overrides pyproject.toml.")
     return parser
 
@@ -310,13 +314,13 @@ def _main() -> int:
         return 2
 
     # on stderr, so that a redirected report only holds the report
-    if config.output_format in ("text", "traceback"):
+    if config.output_format in ("text", "traceback") and not args.quiet:
         if config_file is not None:
             print(f"Config: {config_file}", file=sys.stderr)
         else:
             print("Config: defaults (no config file found)", file=sys.stderr)
 
-    return run(args.paths, config, statistics=args.statistics, force_exclude=args.force_exclude)
+    return run(args.paths, config, statistics=args.statistics, force_exclude=args.force_exclude, quiet=args.quiet)
 
 
 def main() -> None:

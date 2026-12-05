@@ -69,6 +69,9 @@ docstring-linter src/ --format text
 # Number of errors per rule
 docstring-linter src/ --statistics
 
+# Errors only, without the config line and the summary
+docstring-linter src/ --quiet
+
 # JSON report (stdout)
 docstring-linter src/ --format json
 
@@ -88,6 +91,7 @@ docstring-linter src/ --config pyproject.toml
 | `--workers` | Number of parallel workers. `0` (default) = one per usable CPU, sequential below 50 files; `1` = sequential. |
 | `--format` | Output format: `traceback` (default), `text`, `json`, or `github-annotations`. |
 | `--statistics` | Report the number of errors per rule instead of each error. Only with the `traceback` and `text` formats. |
+| `--quiet` | Print only the errors: no config line, no summary, nothing when no error is found. No effect on the `json` format. |
 | `--list-rules` | Display all available rules and exit. |
 | `--config` | Explicit path to a config file (any `.toml`). |
 

@@ -121,36 +121,40 @@ def _print_summary(errors: list[LintError], files_checked: int) -> None:
     )
 
 
-def report_cli(errors: list[LintError], files_checked: int) -> None:
+def report_cli(errors: list[LintError], files_checked: int, *, quiet: bool = False) -> None:
     """Print lint results to stdout with colors.
 
     Args:
         errors (list[LintError]): List of lint errors to display.
         files_checked (int): Total number of files checked.
+        quiet (bool): Print only the errors, without the closing summary.
 
     Returns:
         None
 
     """
     if not errors:
-        print(f"{_files(files_checked)} checked, 0 errors.")
+        if not quiet:
+            print(f"{_files(files_checked)} checked, 0 errors.")
         return
 
     by_file: dict[str, list[LintError]] = {}
     for error in errors:
         by_file.setdefault(error.filepath, []).append(error)
 
-    print()
+    if not quiet:
+        print()
     for filepath, file_errors in sorted(by_file.items()):
         print(f"{Colors.BOLD}{filepath}{Colors.RESET}")
         for error in sorted(file_errors, key=lambda e: e.line):
             print(f"  {Colors.DIM}L{error.line:<4}{Colors.RESET} {Colors.CYAN}{error.entity_name}{Colors.RESET} {Colors.RED}[{error.rule}]{Colors.RESET} {error.message}")
         print()
 
-    _print_summary(errors, files_checked)
+    if not quiet:
+        _print_summary(errors, files_checked)
 
 
-def report_traceback(errors: list[LintError], files_checked: int) -> None:
+def report_traceback(errors: list[LintError], files_checked: int, *, quiet: bool = False) -> None:
     """Print lint results as clickable traceback-style locations.
 
     Each entity produces one 'File "path", line N, in name' header followed by
@@ -159,20 +163,23 @@ def report_traceback(errors: list[LintError], files_checked: int) -> None:
     Args:
         errors (list[LintError]): List of lint errors to display.
         files_checked (int): Total number of files checked.
+        quiet (bool): Print only the errors, without the closing summary.
 
     Returns:
         None
 
     """
     if not errors:
-        print(f"{_files(files_checked)} checked, 0 errors.")
+        if not quiet:
+            print(f"{_files(files_checked)} checked, 0 errors.")
         return
 
     by_entity: dict[tuple[str, int, str], list[LintError]] = {}
     for error in errors:
         by_entity.setdefault((error.filepath, error.line, error.entity_name), []).append(error)
 
-    print()
+    if not quiet:
+        print()
     for (filepath, line, entity_name), entity_errors in sorted(by_entity.items()):
         location = f'{Colors.BOLD}{Colors.WHITE}File "{Path(filepath).resolve()}", line {line}{Colors.RESET}'
         print(f"{location}, in {Colors.BLUE}{entity_name}{Colors.RESET}")
@@ -180,32 +187,37 @@ def report_traceback(errors: list[LintError], files_checked: int) -> None:
             print(f"    {Colors.RED}[{error.rule}]{Colors.RESET} {error.message}")
         print()
 
-    _print_summary(errors, files_checked)
+    if not quiet:
+        _print_summary(errors, files_checked)
 
 
-def report_statistics(errors: list[LintError], files_checked: int) -> None:
+def report_statistics(errors: list[LintError], files_checked: int, *, quiet: bool = False) -> None:
     """Print the number of errors per rule, most frequent first.
 
     Args:
         errors (list[LintError]): List of lint errors to count.
         files_checked (int): Total number of files checked.
+        quiet (bool): Print only the errors, without the closing summary.
 
     Returns:
         None
 
     """
     if not errors:
-        print(f"{_files(files_checked)} checked, 0 errors.")
+        if not quiet:
+            print(f"{_files(files_checked)} checked, 0 errors.")
         return
 
     counts = Counter(error.rule for error in errors)
     width = len(str(max(counts.values())))
-    print()
+    if not quiet:
+        print()
     for rule, count in sorted(counts.items(), key=lambda item: (-item[1], item[0])):
         print(f"  {count:>{width}}  {Colors.RED}{rule}{Colors.RESET}")
-    print()
 
-    _print_summary(errors, files_checked)
+    if not quiet:
+        print()
+        _print_summary(errors, files_checked)
 
 
 def report_json(errors: list[LintError], files_checked: int) -> None:
@@ -240,12 +252,13 @@ def report_json(errors: list[LintError], files_checked: int) -> None:
     print(json.dumps(report, indent=2, ensure_ascii=False))
 
 
-def report_github_annotations(errors: list[LintError], files_checked: int) -> None:
+def report_github_annotations(errors: list[LintError], files_checked: int, *, quiet: bool = False) -> None:
     """Print lint results as GitHub Actions annotations to stdout.
 
     Args:
         errors (list[LintError]): List of lint errors to format.
         files_checked (int): Total number of files checked.
+        quiet (bool): Print only the errors, without the closing summary.
 
     Returns:
         None
@@ -253,6 +266,9 @@ def report_github_annotations(errors: list[LintError], files_checked: int) -> No
     """
     for e in sorted(errors, key=lambda e: (e.filepath, e.line)):
         print(f"::error file={_escape_property(e.filepath)},line={e.line},title={_escape_property(e.rule)}::{_escape_data(e.message)}")
+
+    if quiet:
+        return
 
     error_count = len(errors)
     file_count = len({e.filepath for e in errors})
