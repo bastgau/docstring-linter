@@ -6,7 +6,7 @@
 |---|---|---|---|
 | OPS-01 | Critique | Paquet importable nommé `linter` | Reporté |
 | OPS-02 | Haute | Pas de `[build-system]`, backend setuptools legacy, licence dépréciée | Partiel |
-| OPS-03 | Haute | `requires-python = ">=3.14,<3.15"` | Partiel |
+| OPS-03 | Haute | `requires-python = ">=3.14,<3.15"` | Corrigé |
 | OPS-04 | Basse | Version statique `0.1.0`, pas de `--version` | Corrigé |
 | OPS-05 | Haute | Absent de PyPI malgré le job de publication | Reporté |
 | OPS-06 | Haute | Flux de release beta cassé, changelog beta incorrect | Écarté |
@@ -14,7 +14,7 @@
 | OPS-08 | Basse | Erreurs dans `.pre-commit-config.yaml` | Corrigé |
 | OPS-09 | Basse | `pyrightconfig.json` lié au devcontainer | Écarté |
 | OPS-10 | Basse | Résidus de template dans `pyproject.toml` | Corrigé |
-| OPS-11 | Moyenne | CI mono-version, mono-OS | Reporté |
+| OPS-11 | Moyenne | CI mono-version, mono-OS | Partiel |
 | OPS-12 | Basse | Le workflow `action.yml` teste `@main`, pas le commit courant | Corrigé |
 | OPS-13 | Basse | commitlint interdit corps et trailers | Écarté |
 
@@ -62,7 +62,7 @@ Les bornes de `uv_build` sont à ajuster à la version réellement utilisée [No
 
 ### OPS-03 - Versions Python [Vérifié] - Haute
 
-**Statut : Partiel.** `7a98192` : `requires-python = ">=3.13,<3.15"`, `from __future__ import annotations` dans les modules annotés de `src/` et `tests/`, ruff et pyright ciblent 3.13 [Vérifié : 615 tests et l'auto-lint passent sous 3.13.18 et 3.14.6]. Restent : 3.12 et avant (`PurePath.full_match` et `os.process_cpu_count` datent de 3.13), la borne haute, la matrice CI (OPS-11). Le blocage concerne surtout l'installation dans l'environnement d'un projet (`uv add --dev`, `pip install`) : lancé en outil isolé (`uvx`, `uv tool`), uv choisit un interpréteur compatible [Vérifié : `uvx` sans `--python` sur une machine en 3.13 utilise 3.14 ; `uv add --dev` dans un projet `>=3.12` échoue].
+**Statut : Corrigé.** `7a98192` : `requires-python = ">=3.13,<3.15"`, `from __future__ import annotations` dans les modules annotés de `src/` et `tests/`, ruff et pyright ciblent 3.13 [Vérifié : 615 tests et l'auto-lint passent sous 3.13.18 et 3.14.6]. `59e52a7` : borne haute retirée (`requires-python = ">=3.13"`), classifier 3.15 [Vérifié : 615 tests, pylint, ruff, vulture et l'auto-lint passent sous 3.15.2, sortie le 9 octobre 2026 selon le blog d'Astral ; un fichier en syntaxe 3.15 (`lazy import`, dépliage dans une compréhension) passe avec l'outil lancé en 3.15 et donne une erreur de syntaxe, code 2, lancé en 3.14]. Décision : 3.12 écarté (`PurePath.full_match` et `os.process_cpu_count` datent de 3.13, une réécriture du matching des chemins n'est pas justifiée). Le blocage concerne surtout l'installation dans l'environnement d'un projet (`uv add --dev`, `pip install`) : lancé en outil isolé (`uvx`, `uv tool`), uv choisit un interpréteur compatible [Vérifié : `uvx` sans `--python` sur une machine en 3.13 utilise 3.14 ; `uv add --dev` dans un projet `>=3.12` échoue].
 
 `requires-python = ">=3.14,<3.15"`.
 
@@ -157,7 +157,7 @@ Et pour le changelog beta, prendre le tag précédent quel qu'il soit : `git des
 
 ### OPS-11 - Matrice CI [Vérifié] - Moyenne
 
-**Statut : Reporté.** Job Windows écarté ; matrice de versions reportée au lot 0 (avec OPS-03).
+**Statut : Partiel.** `59e52a7` : matrice 3.13, 3.14, 3.15 dans `tests.yml` (`fail-fast: false`, `UV_PYTHON` fixé par job, un artefact de couverture par version), et un job `Tests` qui résume la matrice pour garder un nom de check stable. Job Windows écarté.
 
 Une seule version Python (`vars.PYTHON_VERSION`), un seul OS (`ubuntu-latest`). Après OPS-03, ajouter une matrice de versions et au moins un job Windows : le code manipule des chemins (`Path.match`, `full_match`, `Path.resolve()` dans le format `traceback`) dont le comportement diffère selon les séparateurs [Déduit].
 
