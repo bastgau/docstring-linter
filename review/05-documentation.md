@@ -34,7 +34,7 @@ Points forts : la référence des règles est riche, avec des exemples "Bad / Go
 
 ### DOC-01 - README [Vérifié] - Haute
 
-**Statut : Corrigé.** `a1fb08e`. README réécrit : installation, prérequis, sortie réelle, codes de sortie, conventions.
+**Statut : Corrigé.** `0410813`. README réécrit : installation, prérequis, sortie réelle, codes de sortie, conventions.
 
 - **Pas de section Installation.** Le paquet n'est pas sur PyPI (`pip index versions docstring-linter` : aucun résultat), et rien n'indique comment l'installer (`pip install git+https://...`, `uvx --from git+...`).
 - **Pas de prérequis Python.** Python 3.14 exclusivement : c'est la première chose qu'un utilisateur doit savoir.
@@ -68,13 +68,13 @@ One-line pitch + badges
 
 ### DOC-02 - Styles annoncés [Vérifié] - Moyenne
 
-**Statut : Corrigé.** `b2fd640`. Les docstrings de `__init__.py` et `docstring_parser.py` ne mentionnent plus que Google.
+**Statut : Corrigé.** `c2e50b6`. Les docstrings de `__init__.py` et `docstring_parser.py` ne mentionnent plus que Google.
 
 `src/linter/__init__.py:3-4` : "with support for Google, NumPy, Sphinx, and PEP 257 styles". `docstring_parser.py:3-5` : "Extensible via abstract base class for multiple styles (Google, NumPy, Sphinx, PEP 257)". Seul Google existe (BUG-01, ARCH-04). À aligner sur le README, qui dit correctement "Google-style".
 
 ### DOC-03 - Fichiers annexes périmés [Vérifié] - Moyenne
 
-**Statut : Corrigé.** `.vulture` supprimé (`183aa75`). `2ecc362` : `TODO.md` mis à jour (item `RULES.md` retiré, item version renvoyant à OPS-04) et traduit en anglais ; commentaires de `.pre-commit-config.yaml` et `pyproject.toml` en anglais ; `TESTS.md` reste manuel mais un test vérifie qu'il liste chaque fonction de test et aucune fonction absente [Vérifié : il a trouvé deux lignes attribuées au mauvais fichier, corrigées].
+**Statut : Corrigé.** `.vulture` supprimé (`fc65012`). `ec8445a` : `TODO.md` mis à jour (item `RULES.md` retiré, item version renvoyant à OPS-04) et traduit en anglais ; commentaires de `.pre-commit-config.yaml` et `pyproject.toml` en anglais ; `TESTS.md` reste manuel mais un test vérifie qu'il liste chaque fonction de test et aucune fonction absente [Vérifié : il a trouvé deux lignes attribuées au mauvais fichier, corrigées].
 
 - `TESTS.md` : "369 tests" contre 372 exécutés. 680 lignes maintenues à la main, redondantes avec les docstrings des tests (constat déjà noté dans `TODO.md`). Recommandation : le générer (`pytest --collect-only` + docstrings) ou le supprimer.
 - `TODO.md` :
@@ -85,7 +85,7 @@ One-line pitch + badges
 
 ### DOC-04 - Positionnement absent [Vérifié] - Haute
 
-**Statut : Corrigé.** `a1fb08e`. Section "How it compares" du README.
+**Statut : Corrigé.** `0410813`. Section "How it compares" du README.
 
 Aucune mention de ruff, pydoclint, pydocstyle, darglint ou docsig. Un visiteur ne sait pas pourquoi choisir cet outil. Voir 07 pour le contenu d'un tableau comparatif honnête (y compris ce que l'outil ne fait pas).
 
@@ -105,7 +105,7 @@ Le README utilise `/docs/configuration.md`. Ces liens fonctionnent sur GitHub ma
 
 ### DOC-07 - Limitations non documentées [Vérifié] - Moyenne
 
-**Statut : Corrigé.** `8e448bb`. Section "Known limitations" du README : 9 points, revérifiés sur le code (fonctions imbriquées, `raise` indirects, attributs hors `__init__`, alias de types, `@override`, ligne `def`, Google seul, pas de `# noqa` ni de baseline). Le `raise` nu dans un `except` typé et l'affectation multiple `self.a, self.b = ...` ont ensuite été corrigés (`1ce67fb`) et retirés de la liste.
+**Statut : Corrigé.** `0638e39`. Section "Known limitations" du README : 9 points, revérifiés sur le code (fonctions imbriquées, `raise` indirects, attributs hors `__init__`, alias de types, `@override`, ligne `def`, Google seul, pas de `# noqa` ni de baseline). Le `raise` nu dans un `except` typé et l'affectation multiple `self.a, self.b = ...` ont ensuite été corrigés (`5e806a4`) et retirés de la liste.
 
 Non mentionnées nulle part :
 
@@ -119,13 +119,13 @@ Tant que ces points ne sont pas corrigés, une section "Known limitations" évit
 
 ### DOC-08 - `exclude` [Vérifié] - Moyenne
 
-**Statut : Corrigé.** Sémantique unifiée (BUG-07, `b6ad01e`). `b9dc74a` : section déplacée dans `docs/configuration.md` ("Exclusion patterns", ancre sur la même page), retirée de `style-policies.md` ; précise qu'`exclude` remplace la liste par défaut (`exclude = ["migrations"]` donne `['migrations']` [Vérifié]) avec un exemple qui la conserve.
+**Statut : Corrigé.** Sémantique unifiée (BUG-07, `af5cd72`). `7d0da06` : section déplacée dans `docs/configuration.md` ("Exclusion patterns", ancre sur la même page), retirée de `style-policies.md` ; précise qu'`exclude` remplace la liste par défaut (`exclude = ["migrations"]` donne `['migrations']` [Vérifié]) avec un exemple qui la conserve.
 
 `docs/configuration.md` et `--help` parlent de "Glob patterns". Les globs récursifs ne fonctionnent pas (BUG-07), et un motif littéral exclut un nom de répertoire à toute profondeur. La section "Default Exclusion Patterns" est placée dans `docs/style-policies.md:565-567`, alors qu'il ne s'agit pas d'une politique de style ; sa place est `docs/configuration.md`.
 
 ### DOC-09 - Descriptions internes [Vérifié] - Basse
 
-**Statut : Corrigé.** Description de `section_order` (`acdcf43`), commentaire sur `--select` (`89c4a28`), input `format` d'`action.yml` (`319326e`).
+**Statut : Corrigé.** Description de `section_order` (`09f4bf1`), commentaire sur `--select` (`19cac1e`), input `format` d'`action.yml` (`41181d3`).
 
 - `RULES_REGISTRY["section_order"]` : "Args, Returns, Yields, Raises, Example(s), Note(s)" ; ordre réel : Attributes, Args, Returns, Yields, Raises, Example(s), Note(s), Todo. Cette chaîne est affichée par `--list-rules`.
 - Commentaire `config.py:138` : mentionne `--select`, flag inexistant.
@@ -133,7 +133,7 @@ Tant que ces points ne sont pas corrigés, une section "Known limitations" évit
 
 ### DOC-10 - Documentation non générée [Vérifié] - Basse
 
-**Statut : Écarté.** Remplacé par le test de cohérence qui exige un titre dans `docs/` pour chaque règle et politique (`6bfff7a`, voir ARCH-02).
+**Statut : Écarté.** Remplacé par le test de cohérence qui exige un titre dans `docs/` pour chaque règle et politique (`96c0f3b`, voir ARCH-02).
 
 Registres (`RULES_REGISTRY`, `POLICIES_REGISTRY`, `OPTIONS_REGISTRY`) et pages `docs/` sont maintenus séparément. Proposition déjà esquissée dans `TODO.md` : générer le squelette (tableaux, valeurs par défaut) depuis le registre unique d'ARCH-02 / ARCH-05, garder les exemples à la main, et vérifier en CI que le fichier committé est à jour.
 

@@ -42,13 +42,13 @@ Gravité : **Critique** (résultat faux ou CI verte à tort), **Haute** (bloque 
 
 ## Suivi des corrections
 
-État à la révision `8bb902d` de la branche `claude/project-comprehensive-review-qvro8c`. Le verdict, le tableau de bord et les priorités ci-dessous décrivent la révision `0957240` analysée ; chaque point des rapports 01 à 06 porte maintenant une ligne **Statut**.
+État à la révision `be97b6f` de la branche `claude/project-comprehensive-review-qvro8c`. Le verdict, le tableau de bord et les priorités ci-dessous décrivent la révision `0957240` analysée ; chaque point des rapports 01 à 06 porte maintenant une ligne **Statut**.
 
 | Statut | Signification |
 |---|---|
 | Corrigé | Proposition appliquée, revérifiée sur le code actuel. |
 | Partiel | Une partie appliquée ; le reste est détaillé sous le point. |
-| Reporté | Reporté explicitement (lot 0, gestion de version, baseline, PyPI, ligne des erreurs, autofix, CHANGELOG et CONTRIBUTING, liens du README). |
+| Reporté | Reporté explicitement (lot 0, baseline, PyPI, ligne des erreurs, autofix, CHANGELOG et CONTRIBUTING, liens du README). |
 | Écarté | Décision de ne pas appliquer. |
 | Non traité | Pas encore discuté. |
 
@@ -59,13 +59,13 @@ Gravité : **Critique** (résultat faux ou CI verte à tort), **Haute** (bloque 
 | 03 - Performance (PERF) | 3 | 0 | 0 | 3 | 0 | 6 |
 | 04 - Usage (UX) | 4 | 5 | 3 | 1 | 0 | 13 |
 | 05 - Documentation (DOC) | 7 | 0 | 2 | 1 | 0 | 10 |
-| 06 - Packaging et CI (OPS) | 4 | 0 | 6 | 3 | 0 | 13 |
-| **Total** | **49** | **7** | **11** | **8** | **0** | **75** |
+| 06 - Packaging et CI (OPS) | 4 | 1 | 5 | 3 | 0 | 13 |
+| **Total** | **49** | **8** | **10** | **8** | **0** | **75** |
 
-Mesures sur la révision `8bb902d` [Vérifié] :
+Mesures sur la révision `be97b6f` [Vérifié] :
 
 - Tests : 589 (372 à la revue), couverture branches 96,25 % (94,39 %), seuil CI 90 % (85 % à la revue).
-- `rich` 15.0.0 : 1 990 erreurs avec les défauts (`strict`), 758 avec `convention = "google"`, contre 2 410 à la revue. Les 2 erreurs de plus depuis `89c4a28` sont deux `raise` nus réels, dans `console.py` et `live.py`. Les 100 fichiers restent signalés, notamment parce que 95 modules n'ont pas de docstring.
+- `rich` 15.0.0 : 1 990 erreurs avec les défauts (`strict`), 758 avec `convention = "google"`, contre 2 410 à la revue. Les 2 erreurs de plus depuis `19cac1e` sont deux `raise` nus réels, dans `console.py` et `live.py`. Les 100 fichiers restent signalés, notamment parce que 95 modules n'ont pas de docstring.
 - Les fichiers de reproduction de l'annexe du rapport 01 ne produisent plus que les erreurs attendues : avec `convention = "google"` et une ligne vide avant `"""`, il reste `hidden_in_if` (sans docstring) et `Child.run` (surcharge sans `@override`).
 
 Principaux points ouverts : lot 0 (OPS-01 à OPS-03, matrice de versions), baseline (UX-03), publication PyPI (OPS-05).
@@ -84,7 +84,7 @@ En revanche, l'outil n'est pas encore prêt pour un usage hors du dépôt lui-m�
 
 ## Tableau de bord
 
-Note à la revue : révision `0957240`. Note actuelle : révision `87b2f1d`, appréciation fondée sur les statuts des rapports 01 à 06 et les mesures du suivi.
+Note à la revue : révision `0957240`. Note actuelle : révision `86b2b85`, appréciation fondée sur les statuts des rapports 01 à 06 et les mesures du suivi.
 
 | Axe | Note à la revue /5 | Note actuelle /5 | Commentaire actuel |
 |---|---|---|---|

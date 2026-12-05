@@ -53,7 +53,7 @@ cli.main
 
 ### ARCH-01 - Extraction AST superficielle [Vérifié] - Moyenne
 
-**Statut : Corrigé.** `65839f4`. `_scan_body` collecte raises et yields en une passe élaguée aux portées imbriquées, avec les alias `except` et les noms pointés. Implémenté par un parcours itératif plutôt qu'un `NodeVisitor`.
+**Statut : Corrigé.** `8ac0aa4`. `_scan_body` collecte raises et yields en une passe élaguée aux portées imbriquées, avec les alias `except` et les noms pointés. Implémenté par un parcours itératif plutôt qu'un `NodeVisitor`.
 
 `ast_parser.py` est la source des bugs les plus coûteux (BUG-08, 09, 10, 15, 16, 21). Causes communes :
 
@@ -100,7 +100,7 @@ class _BodyScanner(ast.NodeVisitor):
 
 ### ARCH-02 - Règles non déclaratives [Vérifié] - Moyenne
 
-**Statut : Corrigé.** `6bfff7a` : tests de cohérence (`tests/linter/test_registries.py`) entre registres, catégories, `ALWAYS_ON`, champs de `LinterConfig`, titres de `docs/` et règles émises, qui échouent sur une règle ou une politique ajoutée à moitié [Vérifié]. `10cd726` : `validate_entity` découpé en `_check_summary`, `_check_function`, `_check_class` et `_check_layout`, sans `noqa` ; sorties identiques sur `rich` et la stdlib [Vérifié]. Décision : table déclarative écartée tant qu'il n'y a qu'un style. Sous-points antérieurs : `section_order` (`acdcf43`), `--select` (`89c4a28`), UX-12 écarté.
+**Statut : Corrigé.** `96c0f3b` : tests de cohérence (`tests/linter/test_registries.py`) entre registres, catégories, `ALWAYS_ON`, champs de `LinterConfig`, titres de `docs/` et règles émises, qui échouent sur une règle ou une politique ajoutée à moitié [Vérifié]. `a5d5f3f` : `validate_entity` découpé en `_check_summary`, `_check_function`, `_check_class` et `_check_layout`, sans `noqa` ; sorties identiques sur `rich` et la stdlib [Vérifié]. Décision : table déclarative écartée tant qu'il n'y a qu'un style. Sous-points antérieurs : `section_order` (`09f4bf1`), `--select` (`19cac1e`), UX-12 écarté.
 
 Ajouter une règle impose de toucher au moins 4 endroits : `RULES_REGISTRY`, `RULES_CATEGORIES`, `ALWAYS_ON` (`config.py:83-156`), `validate_entity` (`rules/__init__.py:59-165`, marqué `noqa: C901, PLR0912, PLR0915`), plus la doc. Les politiques ajoutent `POLICIES_REGISTRY`, un champ `LinterConfig` et un appel dans le dispatcher.
 
@@ -131,7 +131,7 @@ RULES: tuple[Rule, ...] = (...)
 
 ### ARCH-03 - Docstring re-parsé par chaque règle [Vérifié] - Moyenne
 
-**Statut : Partiel.** `acdcf43`. Les en-têtes connus sont définis une seule fois (`sections.py`) et partagés par le parser et les règles. Restent : `CANDIDATE_SECTION_PATTERN` pour les sections inconnues, deux jeux de regex d'entrée, pas de modèle ligne à ligne.
+**Statut : Partiel.** `09f4bf1`. Les en-têtes connus sont définis une seule fois (`sections.py`) et partagés par le parser et les règles. Restent : `CANDIDATE_SECTION_PATTERN` pour les sections inconnues, deux jeux de regex d'entrée, pas de modèle ligne à ligne.
 
 `GoogleStyleParser` produit un `ParsedDocstring` sémantique, mais 9 règles de structure (`check_indentation`, `check_section_capitalization`, `check_section_order`, `check_empty_section`, `check_blank_lines`, `check_named_section`, `check_entry_spacing`, `check_no_blank_line_in_section`, `extract_section_headers`) refont chacune leur `split("\n")` et leurs regex.
 
@@ -170,7 +170,7 @@ class Entry:
 
 ### ARCH-04 - Abstraction multi-style creuse [Vérifié] - Moyenne
 
-**Statut : Corrigé.** `b2fd640` : `DocstringStyle` réduit à `GOOGLE`, docstrings de paquet alignées. `e077ef9` : `BaseDocstringParser`, `PARSERS`, `get_parser`, `DocstringStyle`, la clé `style` et l'option `--style` supprimés ; `lint_file` utilise `GoogleStyleParser` directement. `style = "google"` donne désormais "unknown configuration key" et le code 2 (à signaler dans le CHANGELOG, DOC-05). Sorties identiques sur `rich` [Vérifié].
+**Statut : Corrigé.** `c2e50b6` : `DocstringStyle` réduit à `GOOGLE`, docstrings de paquet alignées. `3d5cf38` : `BaseDocstringParser`, `PARSERS`, `get_parser`, `DocstringStyle`, la clé `style` et l'option `--style` supprimés ; `lint_file` utilise `GoogleStyleParser` directement. `style = "google"` donne désormais "unknown configuration key" et le code 2 (à signaler dans le CHANGELOG, DOC-05). Sorties identiques sur `rich` [Vérifié].
 
 `BaseDocstringParser`, `PARSERS`, `DocstringStyle` (4 valeurs), `--style` masqué et les docstrings de paquet (`__init__.py:3-4`, `docstring_parser.py:3-5`) annoncent NumPy, Sphinx et PEP 257. Or toutes les règles de structure sont codées pour Google (`GOOGLE_SECTIONS`, `GOOGLE_SECTION_ORDER`, indentation à 4). Résultat : BUG-01 et une promesse non tenue.
 
@@ -178,7 +178,7 @@ Recommandation (cohérente avec la règle "pas de fonctionnalité spéculative" 
 
 ### ARCH-05 - Options énumérées à la main [Vérifié] - Moyenne
 
-**Statut : Corrigé.** `b6ad01e` : validation typée par tables (`INT_OPTIONS`, `BOOL_OPTIONS`, `CHOICE_OPTIONS`) partagée par la racine et les overrides. `8bb902d` : `SETTING_KEYS` et `OVERRIDABLE_OPTIONS` déduits des tables de types (`TYPED_OPTIONS`), `option_values()` générique ; ajouter une option ne touche plus que 5 endroits au lieu de 8. Tests de cohérence : option listée = champ typé, tableau des clés et liste des options d'override de `docs/configuration.md` exacts. Ensembles de clés, valeurs et sortie de `--list-rules` identiques avant et après [Vérifié]. Décision : table `Option` unique écartée.
+**Statut : Corrigé.** `af5cd72` : validation typée par tables (`INT_OPTIONS`, `BOOL_OPTIONS`, `CHOICE_OPTIONS`) partagée par la racine et les overrides. `be97b6f` : `SETTING_KEYS` et `OVERRIDABLE_OPTIONS` déduits des tables de types (`TYPED_OPTIONS`), `option_values()` générique ; ajouter une option ne touche plus que 5 endroits au lieu de 8. Tests de cohérence : option listée = champ typé, tableau des clés et liste des options d'override de `docs/configuration.md` exacts. Ensembles de clés, valeurs et sortie de `--list-rules` identiques avant et après [Vérifié]. Décision : table `Option` unique écartée.
 
 La liste des options apparaît dans `SETTING_KEYS`, `OVERRIDABLE_OPTIONS`, `OPTIONS_REGISTRY`, `LinterConfig`, `option_values()` et `_parse_toml_config` (`config.py:67-80`, `159-193`, `276-306`, `345-364`, `577-641`). Chaque ajout doit être répliqué ; la validation de type manque (BUG-06) et les bornes (`max(1, ...)`) ne s'appliquent qu'au niveau racine.
 
@@ -204,7 +204,7 @@ OPTIONS: dict[str, Option] = {
 
 ### ARCH-06 - Always-on sans échappatoire [Vérifié] - Haute
 
-**Statut : Corrigé.** Option 1 retenue (`672ee78`, voir UX-01) : les règles always-on restent non désactivables dans la configuration, mais `# docstring-linter: ignore[rule]` les fait taire sur une entité. Atténué aussi : `raises_extraneous` sorti des règles always-on (`6f95960`), niveaux de `type_matching` (`735d616`).
+**Statut : Corrigé.** Option 1 retenue (`40dfbcf`, voir UX-01) : les règles always-on restent non désactivables dans la configuration, mais `# docstring-linter: ignore[rule]` les fait taire sur une entité. Atténué aussi : `raises_extraneous` sorti des règles always-on (`ca8d2b7`), niveaux de `type_matching` (`2f03846`).
 
 11 règles sont non désactivables (`config.py:142-156`) et `ignore` les refuse explicitement (`config.py:530-533`). Justification donnée : "requiring a section and then tolerating wrong content in it makes no sense" (`docs/always-on-rules.md`).
 
@@ -218,7 +218,7 @@ Options à discuter :
 
 ### ARCH-07 - Modèle `CodeEntity` trop pauvre [Vérifié] - Moyenne
 
-**Statut : Partiel.** `ce82164`, `66b3bed`. Ajout de `decorators`, `init_args` et `class_docstring`. Pas de `docstring_line` ni de `parent` (voir UX-05).
+**Statut : Partiel.** `5f571eb`, `2a66cb3`. Ajout de `decorators`, `init_args` et `class_docstring`. Pas de `docstring_line` ni de `parent` (voir UX-05).
 
 `CodeEntity` (`models.py:61-93`) ne porte ni décorateurs, ni ligne de début de docstring, ni parent structuré. Conséquences : `_is_init` teste un suffixe de chaîne (`rules/args.py:98-108`), impossible de traiter `@overload`, `@property`, `@staticmethod`, `@override` (BUG-16, BUG-21, UX-04), toutes les erreurs pointent la ligne `def` (UX-05).
 
@@ -226,7 +226,7 @@ Champs à ajouter : `decorators: list[str]`, `docstring_line: int | None`, `pare
 
 ### ARCH-08 - `ValueError` fourre-tout [Vérifié] - Haute
 
-**Statut : Corrigé.** `b2fd640` : configuration validée une fois dans `main()`, `SyntaxError`, `UnicodeDecodeError` et `OSError` en code 2. `8a9e4b4` : toute autre exception est attrapée fichier par fichier, nommée sur stderr avec sa trace, les autres fichiers sont analysés, code 3. Reproduit avant/après avec un fichier qui fait lever `RecursionError` à `ast.parse` parmi 61 : avant, run arrêté sans sortie, code 1, fichier non nommé ; après, 62 fichiers analysés, fichier nommé, code 3 [Vérifié].
+**Statut : Corrigé.** `c2e50b6` : configuration validée une fois dans `main()`, `SyntaxError`, `UnicodeDecodeError` et `OSError` en code 2. `855bc58` : toute autre exception est attrapée fichier par fichier, nommée sur stderr avec sa trace, les autres fichiers sont analysés, code 3. Reproduit avant/après avec un fichier qui fait lever `RecursionError` à `ast.parse` parmi 61 : avant, run arrêté sans sortie, code 1, fichier non nommé ; après, 62 fichiers analysés, fichier nommé, code 3 [Vérifié].
 
 `_lint_file_safe` (`cli.py:127-143`) attrape `ValueError` en supposant une erreur de configuration. En pratique, elle couvre `UnicodeDecodeError`, le style non supporté et toute `ValueError` d'un bug interne, et les convertit en succès (BUG-01, BUG-02). Une exception d'un autre type (ex. `RecursionError` sur un fichier très imbriqué [Déduit]) arrête tout le run avec une traceback, y compris en mode parallèle via `future.result()`.
 
@@ -234,7 +234,7 @@ Proposition : erreurs de configuration validées une fois dans `main()` ; au niv
 
 ### ARCH-09 - Code mort ou trompeur [Vérifié] - Basse
 
-**Statut : Corrigé.** Constantes `quantity` disparues (`6f95960`). `183aa75` : `OFF_BY_DEFAULT` supprimé, `--list-rules` compte et étiquette les règles coupées par la convention active (3 en `google`, 0 en `strict`) [Vérifié] ; `ParsedDocstring.examples` supprimé ; `.vulture` supprimé avec ses 3 références, vulture ne signale rien sans lui [Vérifié].
+**Statut : Corrigé.** Constantes `quantity` disparues (`ca8d2b7`). `fc65012` : `OFF_BY_DEFAULT` supprimé, `--list-rules` compte et étiquette les règles coupées par la convention active (3 en `google`, 0 en `strict`) [Vérifié] ; `ParsedDocstring.examples` supprimé ; `.vulture` supprimé avec ses 3 références, vulture ne signale rien sans lui [Vérifié].
 
 - `OFF_BY_DEFAULT` est vide ; la mécanique (affichage "disabled by default", filtrages) existe sans cas d'usage.
 - `ParsedDocstring.examples` jamais lu par une règle.
@@ -243,7 +243,7 @@ Proposition : erreurs de configuration validées une fois dans `main()` ; au niv
 
 ### ARCH-10 - Tests [Vérifié] - Moyenne
 
-**Statut : Corrigé.** `tests/linter/test_end_to_end.py` (34 tests passant par le vrai parsing AST), tests de cohérence des registres et de `TESTS.md` (`6bfff7a`, `2ecc362`) ; 589 tests, couverture branches 96,24 %. `5779bbd` : seuil `fail_under` relevé de 85 à 90 [Vérifié]. Décision : pas de test de corpus (stdlib instable d'une version corrective à l'autre, code tiers à éviter, cas de l'annexe déjà couverts par `test_end_to_end.py`).
+**Statut : Corrigé.** `tests/linter/test_end_to_end.py` (34 tests passant par le vrai parsing AST), tests de cohérence des registres et de `TESTS.md` (`96c0f3b`, `ec8445a`) ; 589 tests, couverture branches 96,24 %. `2c9c83b` : seuil `fail_under` relevé de 85 à 90 [Vérifié]. Décision : pas de test de corpus (stdlib instable d'une version corrective à l'autre, code tiers à éviter, cas de l'annexe déjà couverts par `test_end_to_end.py`).
 
 État : 372 tests, 1,45 s, 94,39 % de couverture branches, seuil CI 85 %.
 

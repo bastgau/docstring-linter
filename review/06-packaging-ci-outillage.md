@@ -7,7 +7,7 @@
 | OPS-01 | Critique | Paquet importable nommé `linter` | Reporté |
 | OPS-02 | Haute | Pas de `[build-system]`, backend setuptools legacy, licence dépréciée | Reporté |
 | OPS-03 | Haute | `requires-python = ">=3.14,<3.15"` | Reporté |
-| OPS-04 | Basse | Version statique `0.1.0`, pas de `--version` | Reporté |
+| OPS-04 | Basse | Version statique `0.1.0`, pas de `--version` | Partiel |
 | OPS-05 | Haute | Absent de PyPI malgré le job de publication | Reporté |
 | OPS-06 | Haute | Flux de release beta cassé, changelog beta incorrect | Écarté |
 | OPS-07 | Moyenne | Chaîne d'approvisionnement de la CI | Corrigé |
@@ -80,7 +80,7 @@ Recommandation : `requires-python = ">=3.10"` (ou `>=3.12` pour limiter l'effort
 
 ### OPS-04 - Version [Vérifié] - Basse
 
-**Statut : Reporté.** Version et `--version` seront gérées plus tard par la CI/CD. `pyproject.toml` déclare toujours `0.1.0`, y compris au tag `v0.9.0` [Vérifié par `git show v0.9.0:pyproject.toml`].
+**Statut : Partiel.** `pyproject.toml` déclare le placeholder `0.0.0` (`6f9161d`) : la version n'est posée qu'au build de release, depuis le tag, et rien n'est commité [Vérifié : `uv version v1.2.3 --dry-run` donne `0.0.0 => 1.2.3`]. `--version` reste à faire. Constat d'origine : `pyproject.toml` déclarait `0.1.0`, y compris au tag `v0.9.0` [Vérifié par `git show v0.9.0:pyproject.toml`].
 
 `version = "0.1.0"` est figée ; la CI la remplace au build depuis le tag (`uv version ${{ github.ref_name }}`, `publish-release.yml`). En local et depuis Git, l'outil se déclare `0.1.0` alors que le dernier tag est `v0.9.0`. Aucun `--version`.
 
@@ -126,7 +126,7 @@ Et pour le changelog beta, prendre le tag précédent quel qu'il soit : `git des
 
 ### OPS-07 - Chaîne d'approvisionnement [Vérifié] - Moyenne
 
-**Statut : Corrigé.** `629fe46` (secrets et `permissions`), `2049cda` (archive dotenv-linter vérifiée par sha256 en CI, installateur épinglé dans `scripts/install.sh`), `4580d83` (30 actions épinglées par SHA). Vérifié localement ; pas encore exécuté sur un runner GitHub.
+**Statut : Corrigé.** `649cff4` (secrets et `permissions`), `e279d73` (archive dotenv-linter vérifiée par sha256 en CI, installateur épinglé dans `scripts/install.sh`), `190b2a4` (30 actions épinglées par SHA). Vérifié localement ; pas encore exécuté sur un runner GitHub.
 
 - `lint.yml` et `scripts/install.sh` exécutent `curl -sSfL https://raw.githubusercontent.com/dotenv-linter/dotenv-linter/master/install.sh | sudo sh` : script récupéré depuis une branche mobile et exécuté en root. Le binaire est épinglé (`v4.0.0`), pas l'installeur. Épingler l'URL sur un tag ou un SHA, ou utiliser une action dédiée.
 - Actions épinglées par tag majeur (`actions/checkout@v7`, ...) et non par SHA. Dependabot est configuré pour `github-actions`, ce qui rend l'épinglage par SHA peu coûteux à maintenir.
@@ -135,7 +135,7 @@ Et pour le changelog beta, prendre le tag précédent quel qu'il soit : `git des
 
 ### OPS-08 - `.pre-commit-config.yaml` [Vérifié] - Basse
 
-**Statut : Corrigé.** `651718b` : `groups: [local]` et `files: ^src/`. `2ecc362` : commentaires de section en anglais.
+**Statut : Corrigé.** `df890b2` : `groups: [local]` et `files: ^src/`. `ec8445a` : commentaires de section en anglais.
 
 - Hook `mixed-line-ending` : `groups: [locals]` au lieu de `[local]`, il ne s'exécute donc jamais dans le groupe `local`.
 - Hook `pyright-src` : pas de filtre `files: ^src/`, contrairement aux autres hooks "src" ; il reçoit aussi les fichiers de `tests/` quand ils sont modifiés.
@@ -143,13 +143,13 @@ Et pour le changelog beta, prendre le tag précédent quel qu'il soit : `git des
 
 ### OPS-09 - `pyrightconfig.json` [Vérifié] - Basse
 
-**Statut : Écarté.** `09d7134`. Chemin du devcontainer conservé (choix du projet).
+**Statut : Écarté.** `16f6a59`. Chemin du devcontainer conservé (choix du projet).
 
 `"venv": "/workspaces/docstring-linter/.venv"` est un chemin du devcontainer. Ailleurs, pyright affiche `venv /workspaces/docstring-linter/.venv subdirectory not found`. Remplacer par `"venvPath": "."`, `"venv": ".venv"`.
 
 ### OPS-10 - Résidus dans `pyproject.toml` [Vérifié] - Basse
 
-**Statut : Corrigé.** Sections sqlfluff supprimées (`651718b`). Décisions : `line-length = 200` conservé ; groupes `github-src`/`github-tests` conservés, car Dependabot met à jour les trois groupes en un commit (vérifié sur `0957240`) et `uv lock` refuse deux versions différentes d'un même outil entre groupes (vérifié sur une copie).
+**Statut : Corrigé.** Sections sqlfluff supprimées (`df890b2`). Décisions : `line-length = 200` conservé ; groupes `github-src`/`github-tests` conservés, car Dependabot met à jour les trois groupes en un commit (vérifié sur `0957240`) et `uv lock` refuse deux versions différentes d'un même outil entre groupes (vérifié sur une copie).
 
 - `[tool.sqlfluff.core]` et `[tool.sqlfluff.indentation]` (dialecte `mariadb`) : sans rapport avec le projet.
 - `[tool.pylint.format] max-module-lines = 1100` et `line-length = 200` : choix assumé, mais 200 colonnes réduit la lisibilité en revue et masque BUG-14 dans les docstrings du projet.
@@ -163,7 +163,7 @@ Une seule version Python (`vars.PYTHON_VERSION`), un seul OS (`ubuntu-latest`). 
 
 ### OPS-12 - Test de l'action [Vérifié] - Basse
 
-**Statut : Corrigé.** `319326e`. Le workflow utilise `uses: ./` et teste donc le commit courant.
+**Statut : Corrigé.** `41181d3`. Le workflow utilise `uses: ./` et teste donc le commit courant.
 
 `.github/workflows/action.yml` utilise `bastgau/docstring-linter@main`, donc la version déjà poussée sur `main`, pas le commit testé. `uses: ./` testerait le code de la PR ou du push courant.
 

@@ -44,7 +44,7 @@ Scénario : un projet existant, documenté en Google style "classique", lance l'
 
 ### UX-01 - Suppression inline [Vérifié] - Critique
 
-**Statut : Corrigé.** `672ee78`. `# docstring-linter: ignore[rule, ...]` en fin de ligne `def` ou `class` (ligne d'ouverture du docstring pour un module) fait taire les règles et politiques nommées, always-on comprises ; sans crochets, toutes les erreurs de l'entité. Un nom inconnu donne une erreur avec fichier et ligne sur stderr et le code 2. `# noqa` n'est pas reconnu, pour ne pas s'afficher dans l'autocomplétion de VS Code. Le signalement des suppressions inutiles est reporté.
+**Statut : Corrigé.** `40dfbcf`. `# docstring-linter: ignore[rule, ...]` en fin de ligne `def` ou `class` (ligne d'ouverture du docstring pour un module) fait taire les règles et politiques nommées, always-on comprises ; sans crochets, toutes les erreurs de l'entité. Un nom inconnu donne une erreur avec fichier et ligne sur stderr et le code 2. `# noqa` n'est pas reconnu, pour ne pas s'afficher dans l'autocomplétion de VS Code. Le signalement des suppressions inutiles est reporté.
 
 Aucun mécanisme `# noqa` ou équivalent (`grep` sur `src/` : aucune lecture de commentaire). Combiné aux 11 règles always-on (ARCH-06), tout faux positif est bloquant.
 
@@ -61,7 +61,7 @@ Bonus utile : signaler les suppressions inutiles (équivalent de `RUF100` de ruf
 
 ### UX-02 - Défauts opinionnés [Vérifié] - Haute
 
-**Statut : Corrigé.** `b676b02`, complété par `735d616`, `ce82164`, `66b3bed`, `f7df8f3`. `convention = "google"` fixe des défauts proches du guide Google ; `strict` reste le défaut. Sur `rich`, 758 erreurs avec `google` contre 2 410 à la revue [Vérifié].
+**Statut : Corrigé.** `7f1169e`, complété par `2f03846`, `5f571eb`, `2a66cb3`, `dff3210`. `convention = "google"` fixe des défauts proches du guide Google ; `strict` reste le défaut. Sur `rich`, 758 erreurs avec `google` contre 2 410 à la revue [Vérifié].
 
 Valeurs par défaut qui s'écartent des usages courants du Google style :
 
@@ -97,7 +97,7 @@ Proposition : `--generate-baseline .docstring-linter-baseline.json` (empreinte p
 
 ### UX-04 - Portée non réglable [Vérifié] - Haute
 
-**Statut : Partiel.** `ce82164`, `65839f4` : options `exclude_dunder_methods`, `exclude_private`, `exclude_overridden`, `properties_as_attributes` ; `@overload` toujours ignoré. Décisions : `exclude_overridden` reste limité à `@override` (sur `rich`, 24 méthodes non documentées redéfinissent une méthode d'une classe parente du même fichier, 60 une classe parente d'ailleurs [Vérifié]) ; attributs privés toujours exigés dans `Attributes:` pour le moment (piste écartée : les rattacher à `exclude_private` ; piste possible plus tard : une option dédiée).
+**Statut : Partiel.** `5f571eb`, `8ac0aa4` : options `exclude_dunder_methods`, `exclude_private`, `exclude_overridden`, `properties_as_attributes` ; `@overload` toujours ignoré. Décisions : `exclude_overridden` reste limité à `@override` (sur `rich`, 24 méthodes non documentées redéfinissent une méthode d'une classe parente du même fichier, 60 une classe parente d'ailleurs [Vérifié]) ; attributs privés toujours exigés dans `Attributes:` pour le moment (piste écartée : les rattacher à `exclude_private` ; piste possible plus tard : une option dédiée).
 
 Observé :
 
@@ -132,7 +132,7 @@ private_attributes = false
 
 ### UX-06 - Codes de sortie [Vérifié] - Critique
 
-**Statut : Corrigé.** `b2fd640` : codes 0, 1 et 2. `8a9e4b4` : code 3 pour une erreur interne (voir ARCH-08), priorité 3 > 2 > 1 > 0 ; tableau du README complété.
+**Statut : Corrigé.** `c2e50b6` : codes 0, 1 et 2. `855bc58` : code 3 pour une erreur interne (voir ARCH-08), priorité 3 > 2 > 1 > 0 ; tableau du README complété.
 
 Détail dans BUG-01 à BUG-04. Contrat proposé et à documenter :
 
@@ -145,7 +145,7 @@ Détail dans BUG-01 à BUG-04. Contrat proposé et à documenter :
 
 ### UX-07 - Sorties [Vérifié] - Moyenne
 
-**Statut : Partiel.** Couleurs désactivées hors terminal et avec `NO_COLOR` (`0355225`), `--statistics` (`9c90fd5`), ligne `Config:` sur stderr (`6962065`). Décisions : `--select`/`--ignore` en CLI et niveau `warning` des annotations écartés ; sortie SARIF reportée (suivie dans `TODO.md`).
+**Statut : Partiel.** Couleurs désactivées hors terminal et avec `NO_COLOR` (`98b1e9d`), `--statistics` (`d1787a0`), ligne `Config:` sur stderr (`07b9591`), `--quiet` qui n'affiche que les erreurs, sans ligne `Config:` ni résumé (`96c737a`). Décisions : `--select`/`--ignore` en CLI et niveau `warning` des annotations écartés ; sortie SARIF reportée (suivie dans `TODO.md`).
 
 - Codes ANSI toujours émis, même vers un pipe ou un fichier (`reporter.py:18-30`) ; pas de `NO_COLOR` ni `--no-color`. Vérifié : la sortie redirigée contient `\x1b[1m`, `\x1b[96m`, etc.
 
@@ -173,7 +173,7 @@ Un `--fix` limité aux règles de mise en page serait un différenciateur fort (
 
 ### UX-09 - Chemins relatifs au CWD [Déduit] - Moyenne
 
-**Statut : Corrigé.** `23fc020`. `exclude`, `--exclude` et les `paths` des overrides sont résolus depuis le dossier du fichier de config (y compris avec `--config`), depuis le répertoire courant sans config. Lancé depuis `src/`, le cas de reproduction donne le même résultat que depuis la racine [Vérifié]. Décision : la config reste cherchée depuis le répertoire courant (documenté), pas de config par fichier comme ruff.
+**Statut : Corrigé.** `af3d578`. `exclude`, `--exclude` et les `paths` des overrides sont résolus depuis le dossier du fichier de config (y compris avec `--config`), depuis le répertoire courant sans config. Lancé depuis `src/`, le cas de reproduction donne le même résultat que depuis la racine [Vérifié]. Décision : la config reste cherchée depuis le répertoire courant (documenté), pas de config par fichier comme ruff.
 
 `ConfigOverride.matches` (`config.py:213-231`) et `exclude` comparent au répertoire courant, pas au répertoire du fichier de config. Lancer `docstring-linter .` depuis `src/` avec un override `paths = ["src/**"]` ne l'applique pas. ruff résout les chemins relativement au fichier de configuration [Non vérifié].
 
@@ -181,13 +181,13 @@ Proposition : conserver `config_dir` dans `LinterConfig` et calculer les chemins
 
 ### UX-10 - Hook pre-commit [Déduit] - Haute
 
-**Statut : Partiel.** `a1fb08e`. Le contournement `language_version: python3.14` est documenté dans le README. La vraie solution (OPS-03) est reportée au lot 0.
+**Statut : Partiel.** `0410813`. Le contournement `language_version: python3.14` est documenté dans le README. La vraie solution (OPS-03) est reportée au lot 0.
 
 `.pre-commit-hooks.yaml` déclare `language: python`. pre-commit crée un venv avec l'interpréteur par défaut ; avec `requires-python = ">=3.14,<3.15"`, l'installation échoue partout où le Python par défaut n'est pas 3.14 (la majorité des postes et runners en septembre 2026 [Non vérifié]). Contournement utilisateur : `language_version: python3.14`, à documenter a minima. Vraie solution : OPS-03.
 
 ### UX-11 - GitHub Action [Vérifié] - Moyenne
 
-**Statut : Partiel.** `319326e`. Inputs passés par variables d'environnement, une tentative `src/; echo INJECTED` n'exécute plus rien [Vérifié en simulant l'étape] ; description de `format` complétée. Décisions : `pip install` des sources conservé jusqu'à PyPI, pas de `setup-python` intégré (effet de bord sur le job appelant).
+**Statut : Partiel.** `41181d3`. Inputs passés par variables d'environnement, une tentative `src/; echo INJECTED` n'exécute plus rien [Vérifié en simulant l'étape] ; description de `format` complétée. Décisions : `pip install` des sources conservé jusqu'à PyPI, pas de `setup-python` intégré (effet de bord sur le job appelant).
 
 `action.yml` :
 
@@ -222,7 +222,7 @@ Une erreur `[returns_section]` ressemble à une règle ; `ignore = ["returns_sec
 
 ### UX-13 - `--version`, `--explain` [Vérifié] - Basse
 
-**Statut : Partiel.** `--version` reporté : la version sera gérée plus tard par la CI/CD (voir OPS-04). `--explain` écarté ; à la place, `--list-rules` affiche les règles always-on dans une section dédiée (`3bc192e`).
+**Statut : Partiel.** `--version` reporté : la version sera gérée plus tard par la CI/CD (voir OPS-04). `--explain` écarté ; à la place, `--list-rules` affiche les règles always-on dans une section dédiée (`4d68f9a`).
 
 Pas de `--version` (utile pour les rapports de bug et le débogage pre-commit). Pas d'équivalent à `ruff rule <code>` pour afficher la doc d'une règle depuis le terminal ; `--list-rules` masque les règles always-on, alors qu'elles apparaissent dans les sorties.
 

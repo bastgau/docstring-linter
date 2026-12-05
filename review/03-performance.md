@@ -43,7 +43,7 @@ Les règles, bien qu'elles re-découpent chacune le docstring (ARCH-03), ne pès
 
 ### PERF-01 - Double parcours AST par fonction [Vérifié] - Moyenne
 
-**Statut : Corrigé.** `65839f4`. Gain mesuré d'environ 6 % (voir la mise à jour ci-dessous).
+**Statut : Corrigé.** `8ac0aa4`. Gain mesuré d'environ 6 % (voir la mise à jour ci-dessous).
 
 `ast_parser.py:185` (`_extract_raises`) et `ast_parser.py:191` (`is_generator`) parcourent le même sous-arbre. Le second descend en plus dans les fonctions imbriquées (BUG-08).
 
@@ -53,7 +53,7 @@ Mise à jour après le lot 3 [Vérifié] : le parcours unique élagué (`_scan_b
 
 ### PERF-02 - `workers = 1` par défaut [Vérifié] - Basse
 
-**Statut : Corrigé.** `af5ca24`. Défaut `workers = 0` : un processus par CPU utilisable (`os.process_cpu_count()`), séquentiel en dessous de 50 fichiers ; une valeur explicite est gardée telle quelle. Mesures sur 4 CPU [Vérifié] : point d'équilibre entre 20 et 30 fichiers ; avec les nouveaux défauts, 5 fichiers en 0,12 s (inchangé), `rich` en 0,30 s au lieu de 0,46 s, stdlib en 1,8 à 2,0 s au lieu de 5,1 à 5,3 s.
+**Statut : Corrigé.** `04da880`. Défaut `workers = 0` : un processus par CPU utilisable (`os.process_cpu_count()`), séquentiel en dessous de 50 fichiers ; une valeur explicite est gardée telle quelle. Mesures sur 4 CPU [Vérifié] : point d'équilibre entre 20 et 30 fichiers ; avec les nouveaux défauts, 5 fichiers en 0,12 s (inchangé), `rich` en 0,30 s au lieu de 0,46 s, stdlib en 1,8 à 2,0 s au lieu de 5,1 à 5,3 s.
 
 Le mode auto donne 2,4x sur 4 CPU pour la stdlib. Pour pre-commit (quelques fichiers), le séquentiel reste préférable à cause du coût de démarrage des process.
 
@@ -69,13 +69,13 @@ if workers <= 1 or len(files) < _PARALLEL_THRESHOLD:
 
 ### PERF-03 - Soumission fichier par fichier [Déduit] - Basse
 
-**Statut : Écarté.** `pool.map` avec `itertools.repeat(config)` depuis `b2fd640`. Mesures [Vérifié] : config sérialisée de 1 571 octets ; sur la stdlib, `chunksize` de 4 à 16 donne 1,27 à 1,28 s contre 1,35 s, dans la variation d'une exécution à l'autre ; aucun gain sur `rich`.
+**Statut : Écarté.** `pool.map` avec `itertools.repeat(config)` depuis `c2e50b6`. Mesures [Vérifié] : config sérialisée de 1 571 octets ; sur la stdlib, `chunksize` de 4 à 16 donne 1,27 à 1,28 s contre 1,35 s, dans la variation d'une exécution à l'autre ; aucun gain sur `rich`.
 
 `pool.submit` par fichier (`cli.py:187`) sérialise `LinterConfig` pour chaque tâche et crée un futur par fichier. `pool.map(..., chunksize=16)` réduirait les échanges inter-process. Gain probablement marginal au regard de PERF-01.
 
 ### PERF-04 - Parcours des répertoires exclus [Vérifié] - Basse
 
-**Statut : Corrigé.** `d6720e3`. Parcours par `Path.walk()` qui saute les dossiers nommés par un motif littéral ; les motifs à joker filtrent toujours fichier par fichier. Listes de fichiers identiques avant et après sur ce dépôt, `rich` et la stdlib [Vérifié]. Collecte de `.` sur ce dépôt : 72 ms avant, 4 ms après (même exécution). Au passage, un dossier nommé `x.py` n'est plus pris pour un fichier (il donnait "Cannot read" et le code 2). Décision : `.gitignore` non pris en compte.
+**Statut : Corrigé.** `27a5592`. Parcours par `Path.walk()` qui saute les dossiers nommés par un motif littéral ; les motifs à joker filtrent toujours fichier par fichier. Listes de fichiers identiques avant et après sur ce dépôt, `rich` et la stdlib [Vérifié]. Collecte de `.` sur ce dépôt : 72 ms avant, 4 ms après (même exécution). Au passage, un dossier nommé `x.py` n'est plus pris pour un fichier (il donnait "Cannot read" et le code 2). Décision : `.gitignore` non pris en compte.
 
 `collect_python_files` fait `rglob("*.py")` puis filtre (`cli.py:40`) : les répertoires exclus (`.venv`, `node_modules`, ...) sont quand même parcourus. Sur ce dépôt, `.venv` contient 933 fichiers `.py` et le surcoût mesuré est de 0,02 s (0,205 s pour `.` contre 0,180 s pour `src tests example`). Négligeable ici, sensible sur un monorepo.
 
