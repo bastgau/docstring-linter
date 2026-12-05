@@ -10,6 +10,7 @@ import os
 import sys
 import traceback
 from concurrent.futures import ProcessPoolExecutor
+from importlib.metadata import version
 from pathlib import Path
 
 from linter.ast_parser import IgnoreCommentError, parse_file
@@ -271,6 +272,7 @@ def _build_arg_parser() -> argparse.ArgumentParser:
         description="Validate Python docstrings against style conventions.",
     )
     parser.add_argument("paths", nargs="*", help="Files or directories to lint.")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {version('docstring-linter')}", help="Show the installed version and exit (0.0.0 outside a release build).")
     parser.add_argument("--list-rules", action="store_true", help="List all available rules and exit.")
     parser.add_argument("--config", default=None, help="Path to pyproject.toml (default: auto-detect).")
     parser.add_argument("--format", choices=["traceback", "text", "json", "github-annotations"], default=None, help="Output format (default: traceback).")

@@ -625,6 +625,7 @@ This file lists the test functions of the `docstring-linter` project, a parametr
 |---|---|---|
 | `test_cli.py` | `test_list_rules_google_convention_disabled_rules` | --list-rules with the google convention: its disabled rules are counted and labelled as disabled by default. |
 | `test_cli.py` | `test_main_config_line_on_stderr` | Text format: the Config line goes to stderr, stdout only holds the report. |
+| `test_cli.py` | `test_main_version` | --version: prints the installed package version and exits with 0. |
 | `test_cli.py` | `test_main_quiet_prints_only_errors` | --quiet: no Config line on stderr and no summary on stdout, the errors and the exit code stay. |
 | `test_cli.py` | `test_main_invalid_config_value` | Invalid value in the config file: prints a configuration error and exits with 2. |
 | `test_cli.py` | `test_main_missing_config_file` | --config pointing to a missing file: prints a configuration error and exits with 2. |

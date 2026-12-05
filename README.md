@@ -92,6 +92,7 @@ docstring-linter src/ --config pyproject.toml
 | `--format` | Output format: `traceback` (default), `text`, `json`, or `github-annotations`. |
 | `--statistics` | Report the number of errors per rule instead of each error. Only with the `traceback` and `text` formats. |
 | `--quiet` | Print only the errors: no config line, no summary, nothing when no error is found. No effect on the `json` format. |
+| `--version` | Display the installed version and exit. `0.0.0` outside a package built by a release. |
 | `--list-rules` | Display all available rules and exit. |
 | `--config` | Explicit path to a config file (any `.toml`). |
 

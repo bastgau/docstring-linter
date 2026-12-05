@@ -4,6 +4,7 @@ import argparse
 import json
 import subprocess
 import sys
+from importlib.metadata import version
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -453,6 +454,16 @@ def test_main_config_line_on_stderr(tmp_path: Path, capsys: pytest.CaptureFixtur
     assert f"Config: {config}" in captured.err
     assert "Config:" not in captured.out
     assert "1 file checked, 0 errors." in captured.out
+
+
+def test_main_version(capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch) -> None:
+    """--version: prints the installed package version and exits with 0."""
+    monkeypatch.setattr(sys, "argv", ["docstring-linter", "--version"])
+    with pytest.raises(SystemExit) as exc:
+        main()
+
+    assert exc.value.code == 0
+    assert capsys.readouterr().out == f"docstring-linter {version('docstring-linter')}\n"
 
 
 def test_main_quiet_prints_only_errors(tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch) -> None:
