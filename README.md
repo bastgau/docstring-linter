@@ -193,14 +193,14 @@ convention = "google"
 
 Among other things, it leaves types to the signature, accepts one-line docstrings without sections on fully annotated functions, documents properties like attributes, and lets `__init__` parameters live in the class docstring. Any key written in the file overrides the convention.
 
-The full list of options, the conventions and the per-path overrides are described on the [configuration](/docs/configuration.md) page.
+The full list of options, the conventions and the per-path overrides are described on the [configuration](https://github.com/bastgau/docstring-linter/blob/main/docs/configuration.md) page.
 
 ### Rule Reference
 
 The rule documentation is available on:
-- [Configurable Rules](/docs/configurable-rules.md)
-- [Always-On Rules](/docs/always-on-rules.md)
-- [Style Policies](/docs/style-policies.md)
+- [Configurable Rules](https://github.com/bastgau/docstring-linter/blob/main/docs/configurable-rules.md)
+- [Always-On Rules](https://github.com/bastgau/docstring-linter/blob/main/docs/always-on-rules.md)
+- [Style Policies](https://github.com/bastgau/docstring-linter/blob/main/docs/style-policies.md)
 
 ## pre-commit / prek
 

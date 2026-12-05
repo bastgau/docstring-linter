@@ -193,7 +193,7 @@ def process() -> None:
 
 Every parameter of the signature must be documented in the `Args:` section.
 
-The first parameter of a method (`self`, `cls`, `mcs`, whatever its name) is not documented, except on a `@staticmethod`. The parameters of `__init__` may be documented in the class docstring instead, see [`init_args_location`](/docs/configuration.md#__init__-parameters). On a plain function, every parameter counts, including one named `self` or `cls`.
+The first parameter of a method (`self`, `cls`, `mcs`, whatever its name) is not documented, except on a `@staticmethod`. The parameters of `__init__` may be documented in the class docstring instead, see [`init_args_location`](configuration.md#__init__-parameters). On a plain function, every parameter counts, including one named `self` or `cls`.
 
 ```toml
 [tool.docstring-linter]
@@ -425,7 +425,7 @@ def process(x: int) -> int:
 
 Governs the type declared between parentheses in `Args:` and `Attributes:` entries, and before the colon on the `Returns:` and `Yields:` lines. The signature already carries the type, so a project may consider the docstring copy redundant.
 
-A `Returns: None` line is exempt: `None` is the whole content of the line, it is accepted whatever the policy. How closely a type that is present must match the signature is set by [`type_matching`](/docs/configuration.md#type-matching).
+A `Returns: None` line is exempt: `None` is the whole content of the line, it is accepted whatever the policy. How closely a type that is present must match the signature is set by [`type_matching`](configuration.md#type-matching).
 
 ```toml
 [tool.docstring-linter]
@@ -598,4 +598,4 @@ from .core import main
 exclude_empty_init_module = false   # check empty __init__.py files too
 ```
 
-This option only covers the empty case. To skip every `__init__.py` regardless of its content, add `"__init__.py"` to `exclude` (see [Exclusion patterns](/docs/configuration.md#exclusion-patterns)).
+This option only covers the empty case. To skip every `__init__.py` regardless of its content, add `"__init__.py"` to `exclude` (see [Exclusion patterns](configuration.md#exclusion-patterns)).

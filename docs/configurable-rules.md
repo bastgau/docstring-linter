@@ -2,7 +2,7 @@
 
 ## Configurable Rule Reference
 
-These rules can be enabled or disabled through `select` and `ignore`.   For style policies such as `returns_none` or `args_section`, see [Style Policies](/docs/style-policies.md).
+These rules can be enabled or disabled through `select` and `ignore`.   For style policies such as `returns_none` or `args_section`, see [Style Policies](style-policies.md).
 
 ### Presence
 

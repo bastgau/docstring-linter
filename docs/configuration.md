@@ -52,8 +52,8 @@ See the Available keys section below for the complete list of options.
 | Key | Default | Description |
 |-----|---------|-------------|
 | `convention` | `"strict"` | Set of defaults for the policies, options and rules below. See [Conventions](#conventions). |
-| `select` | all rules | [Configurable rules](/docs/configurable-rules.md) to enable. `["ALL"]` enables everything. |
-| `ignore` | `[]` | [Configurable rules](/docs/configurable-rules.md) to disable (applied after `select`). [Always-on rules](/docs/always-on-rules.md) cannot be listed here. |
+| `select` | all rules | [Configurable rules](configurable-rules.md) to enable. `["ALL"]` enables everything. |
+| `ignore` | `[]` | [Configurable rules](configurable-rules.md) to disable (applied after `select`). [Always-on rules](always-on-rules.md) cannot be listed here. |
 | `returns_none` | `"required"` | Policy for `Returns: None` on `-> None` functions. Not applied when `returns_section = "forbidden"`. |
 | `init_returns_none` | `"forbidden"` | Policy for `Returns: None` on `__init__` methods. Not applied when `returns_section = "forbidden"`. |
 | `summary_on_first_line` | `"required"` | Policy for the summary on the opening `"""` line. |
