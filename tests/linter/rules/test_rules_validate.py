@@ -1,5 +1,7 @@
 """Tests for validate_entity special cases -- entity-level guards and disabled rules."""
 
+from __future__ import annotations
+
 from linter.models import CodeEntity, NodeType, ParsedDocstring
 
 from linter.rules import validate_entity

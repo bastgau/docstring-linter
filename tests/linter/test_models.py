@@ -1,5 +1,7 @@
 """Tests for models module."""
 
+from __future__ import annotations
+
 from linter.models import LintError, NodeType
 
 

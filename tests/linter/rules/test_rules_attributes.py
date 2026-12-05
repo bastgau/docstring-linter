@@ -1,5 +1,7 @@
 """Tests for rules/attributes.py -- class Attributes section."""
 
+from __future__ import annotations
+
 from linter.config import Policy
 from linter.models import DocstringAttribute
 

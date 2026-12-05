@@ -1,5 +1,7 @@
 """Shared helpers for rules tests."""
 
+from __future__ import annotations
+
 import copy
 
 from linter.config import POLICIES_REGISTRY, LinterConfig, Policy

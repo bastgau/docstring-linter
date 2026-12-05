@@ -1,5 +1,7 @@
 """Rules related to class attributes documentation."""
 
+from __future__ import annotations
+
 from typing import TYPE_CHECKING
 
 from linter.config import Policy

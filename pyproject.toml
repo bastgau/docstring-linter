@@ -1,20 +1,22 @@
 [project]
 name = "docstring-linter"
-version = "0.1.0"
+version = "0.0.0"
 description = "Python linter that checks docstring conformance to Google style."
 readme = "README.md"
-requires-python = ">=3.14,<3.15"
+requires-python = ">=3.13"
 authors = [
     {name = "Bastien Gautier", email = "contact@bastiengautier.com"}
 ]
-license = {text = "MIT"}
+license = "MIT"
+license-files = ["LICENSE"]
 keywords = ["docstring", "linter", "google-style"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
-    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Software Development :: Quality Assurance",
 ]
 dependencies = [
@@ -62,19 +64,18 @@ source = ["src"]
 
 [tool.coverage.report]
 omit = ["tests/*", "example/*"]
-fail_under = 85
+fail_under = 90
 
 [tool.ruff]
-target-version = "py314"
+target-version = "py313"
 line-length = 200
 src = ["src/linter", "tests"]
-exclude = [".vulture"]
 
 [tool.ruff.lint]
 select = ["ALL"]
 ignore = [
-    "D203",   # en conflit avec D211 (on garde D211 : blank-line-before-class)
-    "D213",   # en conflit avec D212 (on garde D212 : multi-line-summary-first-line)
+    "D203",   # conflicts with D211 (D211 kept: blank-line-before-class)
+    "D213",   # conflicts with D212 (D212 kept: multi-line-summary-first-line)
     "COM812", # missing-trailing-comma
     "CPY001", # missing copyright notice at top of file
 ]
@@ -120,7 +121,7 @@ dev = [
     "prek==0.6.0",
     "pylint==4.1.5",
     "pyright==1.1.414",
-    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
     "pytest==9.2.0",
     "ruff==0.17.6",
     "shellcheck-py==0.11.0.1",
@@ -143,14 +144,3 @@ github-tests = [
     "ruff==0.17.6",
     "vulture==2.16",
 ]
-
-[tool.sqlfluff.core]
-dialect = "mariadb"
-templater = "jinja"
-sql_file_exts = ".sql,.sql.j2,.dml,.ddl"
-max_line_length = 200
-
-[tool.sqlfluff.indentation]
-indented_joins = false
-indented_using_on = true
-template_blocks_indent = false
