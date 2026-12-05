@@ -3,6 +3,8 @@
 Parse raw Google style docstrings into structured data.
 """
 
+from __future__ import annotations
+
 import ast
 import re
 

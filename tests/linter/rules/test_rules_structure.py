@@ -1,5 +1,7 @@
 """Tests for rules/structure.py -- indentation, section layout, closing quotes, blank lines."""
 
+from __future__ import annotations
+
 import pytest
 from linter.config import LinterConfig, Policy
 from linter.models import CodeEntity, NodeType, ParsedDocstring

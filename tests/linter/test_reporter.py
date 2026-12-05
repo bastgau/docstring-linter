@@ -1,5 +1,7 @@
 """Tests for reporter module."""
 
+from __future__ import annotations
+
 import importlib
 import io
 import json

@@ -4,6 +4,8 @@ Cross-reference AST entities with parsed docstrings to detect
 missing, incomplete, or incorrectly formatted documentation.
 """
 
+from __future__ import annotations
+
 from dataclasses import replace
 from typing import TYPE_CHECKING
 

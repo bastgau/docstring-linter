@@ -1,5 +1,7 @@
 """Rules related to docstring summary and overall presence."""
 
+from __future__ import annotations
+
 from typing import TYPE_CHECKING
 
 from linter.config import Policy

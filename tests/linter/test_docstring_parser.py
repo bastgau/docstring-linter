@@ -1,5 +1,7 @@
 """Tests for docstring_parser module."""
 
+from __future__ import annotations
+
 from linter.docstring_parser import GoogleStyleParser
 
 PARSER = GoogleStyleParser()

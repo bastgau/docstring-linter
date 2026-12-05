@@ -1,5 +1,7 @@
 """Rules related to docstring structure, formatting, and section layout."""
 
+from __future__ import annotations
+
 import re
 
 from linter.config import Policy

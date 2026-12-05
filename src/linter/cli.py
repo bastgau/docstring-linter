@@ -4,6 +4,8 @@ Provide command-line interface with argparse, supporting file and
 directory scanning, config loading, and output options.
 """
 
+from __future__ import annotations
+
 import argparse
 import itertools
 import os

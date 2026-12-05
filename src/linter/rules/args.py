@@ -1,5 +1,7 @@
 """Rules related to function arguments, return types, and raises."""
 
+from __future__ import annotations
+
 from typing import TYPE_CHECKING
 
 from linter.config import Policy

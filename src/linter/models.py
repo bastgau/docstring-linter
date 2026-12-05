@@ -4,6 +4,8 @@ Define dataclasses representing parsed code entities, docstring structures,
 and linting errors used throughout the linter pipeline.
 """
 
+from __future__ import annotations
+
 from dataclasses import dataclass, field
 from enum import Enum
 

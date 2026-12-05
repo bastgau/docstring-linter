@@ -4,6 +4,8 @@ Support loading from pyproject.toml [tool.docstring-linter] section
 with per-rule toggles, style selection, and scope control.
 """
 
+from __future__ import annotations
+
 import copy
 import tomllib
 from dataclasses import dataclass, field

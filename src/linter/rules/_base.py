@@ -1,5 +1,7 @@
 """Shared constants and helpers for docstring lint rules."""
 
+from __future__ import annotations
+
 from linter.models import CodeEntity, LintError
 from linter.sections import canonical_section, section_header
 

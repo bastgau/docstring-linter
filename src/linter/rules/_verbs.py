@@ -4,6 +4,8 @@ imperative_mood reports a summary only when the base form it derives from the
 first word is listed here, so that plural nouns such as 'Options' pass.
 """
 
+from __future__ import annotations
+
 VERBS: frozenset[str] = frozenset(
     {
         "accept",

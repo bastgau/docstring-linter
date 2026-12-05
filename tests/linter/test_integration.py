@@ -1,5 +1,7 @@
 """Integration tests for the docstring linter CLI and lint_file pipeline."""
 
+from __future__ import annotations
+
 import json
 import os
 import subprocess

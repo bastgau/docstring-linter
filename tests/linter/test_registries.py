@@ -1,5 +1,7 @@
 """Consistency tests between the rule and policy registries, the config, the rules package, the docs and TESTS.md."""
 
+from __future__ import annotations
+
 import ast
 import dataclasses
 import re

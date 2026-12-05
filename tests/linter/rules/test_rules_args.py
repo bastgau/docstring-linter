@@ -1,5 +1,7 @@
 """Tests for rules/args.py -- return type, args match, returns section, raises match."""
 
+from __future__ import annotations
+
 import pytest
 from linter.config import Policy
 from linter.models import ArgInfo, DocstringArg, DocstringRaise, DocstringReturn, NodeType, ParsedDocstring, RaiseInfo

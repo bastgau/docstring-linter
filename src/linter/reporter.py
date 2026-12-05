@@ -4,6 +4,8 @@ Format lint results for CLI output, with ANSI colors on a terminal,
 and JSON export for CI/CD integration.
 """
 
+from __future__ import annotations
+
 import json
 import os
 import sys

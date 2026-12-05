@@ -7,6 +7,8 @@ Three levels, each including the previous one:
 - lenient: the docstring may omit None from a union declared in the signature.
 """
 
+from __future__ import annotations
+
 import ast
 import re
 

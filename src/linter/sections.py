@@ -4,6 +4,8 @@ Shared by the docstring parser and the structure rules, so that both agree on
 what a section header is.
 """
 
+from __future__ import annotations
+
 import re
 
 # Canonical sections, in the order the section_order rule expects

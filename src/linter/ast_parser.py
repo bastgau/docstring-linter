@@ -4,6 +4,8 @@ Extract modules, classes, functions, and their signatures from Python
 source files using the standard library ast module.
 """
 
+from __future__ import annotations
+
 import ast
 import re
 from pathlib import Path

@@ -1,5 +1,7 @@
 """Tests for rules/docstring.py -- docstring presence and summary rules."""
 
+from __future__ import annotations
+
 import pytest
 from linter.config import Policy
 from linter.models import NodeType, ParsedDocstring

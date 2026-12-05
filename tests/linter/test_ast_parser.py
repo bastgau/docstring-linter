@@ -1,5 +1,7 @@
 """Tests for ast_parser module."""
 
+from __future__ import annotations
+
 import ast
 import textwrap
 from pathlib import Path  # noqa: TC003

@@ -1,5 +1,7 @@
 """End-to-end tests running lint_file on real sources, AST extraction included."""
 
+from __future__ import annotations
+
 import textwrap
 from pathlib import Path  # noqa: TC003
 from typing import TYPE_CHECKING

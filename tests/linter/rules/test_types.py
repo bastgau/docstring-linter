@@ -1,5 +1,7 @@
 """Tests for the type comparison between docstrings and signatures."""
 
+from __future__ import annotations
+
 import pytest
 from linter.rules._types import types_match  # pyright: ignore[reportPrivateUsage]
 
