@@ -122,7 +122,7 @@ docstring-linter = "docstring_linter.cli:main"
 
 [dependency-groups]
 dev = [
-    "prek==0.6.0",
+    "prek==0.6.1",
     "pylint==4.2.0",
     "pyright==1.1.414",
     "pytest-cov==7.1.0",
@@ -133,7 +133,7 @@ dev = [
 ]
 
 github-src = [
-    "prek==0.6.0",
+    "prek==0.6.1",
     "pylint==4.2.0",
     "pyright==1.1.414",
     "ruff==0.17.7",
@@ -141,7 +141,7 @@ github-src = [
 ]
 
 github-tests = [
-    "prek==0.6.0",
+    "prek==0.6.1",
     "pylint==4.2.0",
     "pytest-cov==7.1.0",
     "pytest==9.2.0",
