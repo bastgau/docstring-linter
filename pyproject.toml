@@ -127,7 +127,7 @@ dev = [
     "pyright==1.1.414",
     "pytest-cov==7.1.0",
     "pytest==9.2.0",
-    "ruff==0.17.6",
+    "ruff==0.17.7",
     "shellcheck-py==0.11.0.1",
     "vulture==2.16",
 ]
@@ -136,7 +136,7 @@ github-src = [
     "prek==0.6.0",
     "pylint==4.1.5",
     "pyright==1.1.414",
-    "ruff==0.17.6",
+    "ruff==0.17.7",
     "shellcheck-py==0.11.0.1",
 ]
 
@@ -145,6 +145,6 @@ github-tests = [
     "pylint==4.1.5",
     "pytest-cov==7.1.0",
     "pytest==9.2.0",
-    "ruff==0.17.6",
+    "ruff==0.17.7",
     "vulture==2.16",
 ]
