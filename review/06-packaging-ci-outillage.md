@@ -126,7 +126,7 @@ Et pour le changelog beta, prendre le tag précédent quel qu'il soit : `git des
 
 ### OPS-07 - Chaîne d'approvisionnement [Vérifié] - Moyenne
 
-**Statut : Corrigé.** `649cff4` (secrets et `permissions`), `e279d73` (archive dotenv-linter vérifiée par sha256 en CI, installateur épinglé dans `scripts/install.sh`), `190b2a4` (30 actions épinglées par SHA). Vérifié localement ; pas encore exécuté sur un runner GitHub.
+**Statut : Corrigé.** `649cff4` (secrets et `permissions`), `e279d73` (archive dotenv-linter vérifiée par sha256 en CI, installateur épinglé dans `scripts/install.sh`), `190b2a4` (30 actions épinglées par SHA). Exécuté sur un runner GitHub : run `47519559900` de `ci.yml` sur `b1801d6`, jobs Lint, Tests et Build en succès [Vérifié par l'API GitHub].
 
 - `lint.yml` et `scripts/install.sh` exécutent `curl -sSfL https://raw.githubusercontent.com/dotenv-linter/dotenv-linter/master/install.sh | sudo sh` : script récupéré depuis une branche mobile et exécuté en root. Le binaire est épinglé (`v4.0.0`), pas l'installeur. Épingler l'URL sur un tag ou un SHA, ou utiliser une action dédiée.
 - Actions épinglées par tag majeur (`actions/checkout@v7`, ...) et non par SHA. Dependabot est configuré pour `github-actions`, ce qui rend l'épinglage par SHA peu coûteux à maintenir.
@@ -157,7 +157,7 @@ Et pour le changelog beta, prendre le tag précédent quel qu'il soit : `git des
 
 ### OPS-11 - Matrice CI [Vérifié] - Moyenne
 
-**Statut : Partiel.** `59e52a7`, `b67e1d5` : `tests.yml` lance d'abord lints et tests sur la version de dev (`vars.PYTHON_VERSION`), avec l'envoi de la couverture, puis, si ce job passe, les tests seuls sur 3.13 et 3.15 (`fail-fast: false`, `UV_PYTHON` fixé par job) ; un job `Tests` résume le tout pour garder un nom de check stable. Job Windows écarté.
+**Statut : Partiel.** `59e52a7`, `b67e1d5` : `tests.yml` lance d'abord lints et tests sur la version de dev (`vars.PYTHON_VERSION`), avec l'envoi de la couverture, puis, si ce job passe, les tests seuls sur 3.13 et 3.15 (`fail-fast: false`, `UV_PYTHON` fixé par job) ; un job `Check results` (`b954abb`) résume le tout pour garder un nom de check stable. Job Windows écarté.
 
 Une seule version Python (`vars.PYTHON_VERSION`), un seul OS (`ubuntu-latest`). Après OPS-03, ajouter une matrice de versions et au moins un job Windows : le code manipule des chemins (`Path.match`, `full_match`, `Path.resolve()` dans le format `traceback`) dont le comportement diffère selon les séparateurs [Déduit].
 

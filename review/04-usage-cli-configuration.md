@@ -37,7 +37,7 @@ Scénario : un projet existant, documenté en Google style "classique", lance l'
 | UX-07 | Moyenne | Sorties : couleurs forcées, pas de `--quiet`, `--statistics`, `--select` | Partiel |
 | UX-08 | Moyenne | Pas d'autofix | Reporté |
 | UX-09 | Moyenne | Chemins relatifs au répertoire courant, pas au fichier de config | Corrigé |
-| UX-10 | Haute | Hook pre-commit inutilisable sans Python 3.14 par défaut | Partiel |
+| UX-10 | Haute | Hook pre-commit inutilisable sans Python 3.14 par défaut | Corrigé |
 | UX-11 | Moyenne | GitHub Action : injection, build à chaque run, Python à fournir | Partiel |
 | UX-12 | Basse | Identifiants de politiques affichés comme des règles | Écarté |
 | UX-13 | Basse | Pas de `--version`, pas de `--explain` | Corrigé |
@@ -181,7 +181,7 @@ Proposition : conserver `config_dir` dans `LinterConfig` et calculer les chemins
 
 ### UX-10 - Hook pre-commit [Déduit] - Haute
 
-**Statut : Partiel.** `0410813`. Le contournement `language_version: python3.14` est documenté dans le README. La vraie solution (OPS-03) est reportée au lot 0.
+**Statut : Corrigé.** `0410813` : contournement `language_version: python3.14` documenté dans le README. `7a98192`, `59e52a7` (OPS-03) : `requires-python = ">=3.13"`, le hook s'installe avec tout interpréteur par défaut en 3.13 ou plus [Déduit de `pyproject.toml`, non exécuté avec pre-commit] ; le contournement du README reste pour un interpréteur par défaut plus ancien.
 
 `.pre-commit-hooks.yaml` déclare `language: python`. pre-commit crée un venv avec l'interpréteur par défaut ; avec `requires-python = ">=3.14,<3.15"`, l'installation échoue partout où le Python par défaut n'est pas 3.14 (la majorité des postes et runners en septembre 2026 [Non vérifié]). Contournement utilisateur : `language_version: python3.14`, à documenter a minima. Vraie solution : OPS-03.
 
@@ -210,7 +210,7 @@ run: docstring-linter ${{ inputs.paths }} --format ${{ inputs.format }} ${{ inpu
       docstring-linter $PATHS --format "$FORMAT" $EXTRA_ARGS
   ```
 
-- `pip install ${{ github.action_path }}` reconstruit le paquet à chaque exécution, via le backend setuptools legacy (OPS-02).
+- `pip install ${{ github.action_path }}` reconstruit le paquet à chaque exécution, via le backend setuptools legacy à la revue (`uv_build` depuis OPS-02).
 - L'utilisateur doit lui-même installer Python 3.14 (`actions/setup-python`) ; un input `python-version` avec installation intégrée simplifierait.
 - La description de l'input `format` omet `traceback`.
 

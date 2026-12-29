@@ -106,7 +106,7 @@ time docstring-linter "$(python -c 'import sysconfig;print(sysconfig.get_paths()
 python - <<'EOF'
 import cProfile, contextlib, io, pstats, sys, sysconfig
 sys.argv = ["docstring-linter", sysconfig.get_paths()["stdlib"], "--format", "json", "--config", "/nonexistent"]
-from linter.cli import main
+from docstring_linter.cli import main
 profiler = cProfile.Profile()
 with contextlib.redirect_stdout(io.StringIO()):
     profiler.enable()

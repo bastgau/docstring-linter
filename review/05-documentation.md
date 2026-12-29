@@ -139,6 +139,6 @@ Registres (`RULES_REGISTRY`, `POLICIES_REGISTRY`, `OPTIONS_REGISTRY`) et pages `
 
 ```bash
 # scripts/check-docs.sh - fail when generated docs drift from the registry
-uv run python -m linter.docs > /tmp/rules.md
+uv run python -m docstring_linter.docs > /tmp/rules.md
 diff -u docs/generated-rules.md /tmp/rules.md
 ```
