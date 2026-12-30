@@ -17,6 +17,7 @@ jobs:
   # lints and tests on the development version first
   main:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     name: Tests (${{ vars.PYTHON_VERSION }})
     env:
       UV_PYTHON: ${{ vars.PYTHON_VERSION }}
@@ -56,6 +57,7 @@ jobs:
   # then the tests alone on the other supported versions
   other-versions:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     name: Tests (${{ matrix.python-version }})
     needs: main
     strategy:
@@ -87,6 +89,7 @@ jobs:
   # keeps a single "Check results" check for branch protection, whatever the jobs above
   result:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     name: Check results
     needs: [main, other-versions]
     if: always()

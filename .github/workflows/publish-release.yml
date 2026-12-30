@@ -26,6 +26,7 @@ jobs:
     needs: tests
     if: ${{ !contains(github.ref_name, '-') }}
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     name: Guard
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -44,6 +45,7 @@ jobs:
   build:
     needs: [tests, guard]
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     name: Build
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -71,6 +73,7 @@ jobs:
   github-publish:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     name: Publish to GitHub
     permissions:
       contents: write
@@ -133,6 +136,7 @@ jobs:
     needs: build
     if: ${{ !contains(github.ref_name, '-') }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     name: Publish to PyPI
     environment: pypi
     permissions:
